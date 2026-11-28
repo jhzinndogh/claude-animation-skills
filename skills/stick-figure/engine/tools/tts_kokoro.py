@@ -23,7 +23,7 @@ lines = json.load(open("script.json"))
 GAP = 0.12  # seconds of air between lines (playbook: near-gapless VO)
 out, t, meta = [], 0.0, []
 for i, line in enumerate(lines):
-    samples, sr = k.create(line, voice=voice, speed=speed, lang="en-us")
+    samples, sr = k.create(line, voice=voice, speed=speed, lang=os.environ.get("LANG_TTS","en-us"))
     # trim leading/trailing silence
     a = np.abs(samples); thr = 0.01
     idx = np.where(a > thr)[0]
