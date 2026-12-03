@@ -10,8 +10,8 @@ const CONFIG = {
   cidade: 'Marabá',
   uf: 'PA',
 
-  // SUBSTITUIR PELO NÚMERO REAL — formato: 55 + DDD + número, só dígitos (ex.: 5594991234567)
-  whatsappNumber: '5594999999999',
+  // Número do WhatsApp — formato: 55 + DDD + número, só dígitos
+  whatsappNumber: '5594991175685',
 
   horarioAtendimento: 'Segunda a Sábado — 08h às 18h',
   garantiaServicos: 'Garantia em todos os serviços executados',
