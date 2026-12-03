@@ -43,6 +43,8 @@ const CONFIG = {
     preventiva: 'Olá, DR Refrigerações! Vim pelo site e quero orçamento de manutenção preventiva de ar-condicionado em Marabá.',
     avaliacao: 'Olá, DR Refrigerações! Vim pelo site e gostaria de agendar uma avaliação técnica no local em Marabá.',
     urgente: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento hoje em Marabá.',
+    // Botões de sintoma ("Não gela", "Pinga água"…): {sintoma} vem do data-sintoma do HTML
+    sintoma: 'Olá, DR Refrigerações! Vim pelo site. Meu ar-condicionado {sintoma} e preciso de conserto em Marabá.',
     // Usada no lugar da "urgente" fora do horário (não promete "hoje")
     urgenteForaDoHorario: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento o quanto antes em Marabá.',
     outro: 'Olá, DR Refrigerações! Vim pelo site e quero um orçamento para um problema específico no meu ar-condicionado.',
@@ -50,8 +52,11 @@ const CONFIG = {
 };
 
 /* ---------- WhatsApp ---------- */
-function buildWhatsAppUrl(servico = 'geral') {
-  const texto = (CONFIG.mensagens[servico] || CONFIG.mensagens.geral) + CONFIG.rodapeMensagem;
+function buildWhatsAppUrl(servico = 'geral', sintoma = '') {
+  const base = sintoma
+    ? CONFIG.mensagens.sintoma.replace('{sintoma}', sintoma)
+    : (CONFIG.mensagens[servico] || CONFIG.mensagens.geral);
+  const texto = base + CONFIG.rodapeMensagem;
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -59,7 +64,7 @@ function buildWhatsAppUrl(servico = 'geral') {
 // Aqui o JS só troca pela mensagem específica de cada botão.
 function initWhatsAppLinks() {
   document.querySelectorAll('[data-wa]').forEach((link) => {
-    link.href = buildWhatsAppUrl(link.dataset.wa);
+    link.href = buildWhatsAppUrl(link.dataset.wa, link.dataset.sintoma);
     link.target = '_blank';
     link.rel = 'noopener';
   });
@@ -260,6 +265,8 @@ function initMobileBar() {
 
   new IntersectionObserver(([e]) => {
     heroVisivel = e.isIntersecting && e.intersectionRatio >= 0.9;
+    // Passou do botão do topo (para cima): o botão do cabeçalho fica laranja até o fim
+    document.body.classList.toggle('passou-cta', !heroVisivel && e.boundingClientRect.top < 0);
     atualizar();
   }, { threshold: [0, 0.9, 1] }).observe(ctaTopo);
   if (final) {
@@ -535,7 +542,11 @@ function initTracking() {
     const link = e.target.closest('a');
     if (!link) return;
     const local = localDoClique(link);
-    if (link.dataset.wa) registrarClique('whatsapp_click', { intencao: link.dataset.wa, local });
+    if (link.dataset.wa) {
+      const dados = { intencao: link.dataset.wa, local };
+      if (link.dataset.sintoma) dados.sintoma = link.dataset.sintoma;
+      registrarClique('whatsapp_click', dados);
+    }
     else if (link.hasAttribute('data-tel')) registrarClique('telefone_click', { local });
     else if (link.href.includes('instagram.com')) registrarClique('instagram_click', { local });
   });
