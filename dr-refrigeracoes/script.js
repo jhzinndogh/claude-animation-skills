@@ -21,6 +21,15 @@ const CONFIG = {
   tempoResposta: 'Resposta em 2 a 10 minutos',
   tecnico: 'Daylon Ribeiro',
 
+  // Expediente usado no aviso automático "fora do horário" (dias: 0 = domingo … 6 = sábado)
+  expediente: { dias: [1, 2, 3, 4, 5, 6], abre: 8, fecha: 18, fuso: 'America/Belem' },
+
+  // Medição de cliques: cole os IDs quando tiver (deixe '' para não carregar nada)
+  analytics: {
+    ga4Id: '',        // ex.: 'G-XXXXXXXXXX'
+    metaPixelId: '',  // ex.: '123456789012345'
+  },
+
   regioes: ['Nova Marabá', 'Cidade Nova', 'Velha Marabá', 'São Félix', 'Morada Nova'],
 
   // Mensagem pré-preenchida no WhatsApp para cada intenção (atributo data-wa no HTML)
@@ -393,11 +402,118 @@ function initBrandSheet() {
   }
 }
 
+/* ---------- Aviso de horário: fora do expediente, avisa quando a resposta vem ---------- */
+const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+
+function agoraNoFuso(fuso) {
+  const partes = new Intl.DateTimeFormat('en-US', {
+    timeZone: fuso, weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false,
+  }).formatToParts(new Date());
+  const get = (t) => partes.find((p) => p.type === t)?.value;
+  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+  const hora = Number(get('hour')) % 24 + Number(get('minute')) / 60;
+  return { dia, hora };
+}
+
+function mensagemForaDoHorario() {
+  const { dias, abre, fecha, fuso } = CONFIG.expediente;
+  let agora;
+  try { agora = agoraNoFuso(fuso); } catch (_) { return null; }
+  if (agora.dia < 0) return null;
+  const aberto = dias.includes(agora.dia) && agora.hora >= abre && agora.hora < fecha;
+  if (aberto) return null;
+
+  let quando = 'hoje';
+  if (!(dias.includes(agora.dia) && agora.hora < abre)) {
+    let n = 1;
+    while (n < 7 && !dias.includes((agora.dia + n) % 7)) n += 1;
+    const prox = (agora.dia + n) % 7;
+    if (n === 1) quando = 'amanhã';
+    else if (prox === 0 || prox === 6) quando = `no ${DIAS[prox]}`;
+    else quando = `na ${DIAS[prox]}`;
+  }
+  const sep = quando === 'hoje' || quando === 'amanhã' ? ' ' : ', ';
+  return `Fora do horário agora: mande sua mensagem e respondemos ${quando}${sep}a partir das ${abre}h`;
+}
+
+function initHorario() {
+  const msg = mensagemForaDoHorario();
+  if (!msg) return;
+  document.querySelectorAll('[data-status]').forEach((el) => {
+    if (el.dataset.status === 'prefixo') {
+      el.textContent = `${msg} · `;
+      el.hidden = false;
+    } else {
+      el.textContent = msg;
+    }
+  });
+}
+
+/* ---------- Medição de cliques (GA4 / Meta Pixel / dataLayer) ---------- */
+function carregarAnalytics() {
+  const { ga4Id, metaPixelId } = CONFIG.analytics;
+  if (ga4Id) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ga4Id);
+  }
+  if (metaPixelId && !window.fbq) {
+    const fbq = function fbq() { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+    fbq.queue = []; fbq.loaded = true; fbq.version = '2.0'; fbq.push = fbq;
+    window.fbq = fbq; window._fbq = fbq;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(s);
+    fbq('init', metaPixelId);
+    fbq('track', 'PageView');
+  }
+}
+
+function localDoClique(el) {
+  if (el.closest('.brand-sheet')) return 'painel-marca';
+  if (el.closest('.site-header')) return 'cabecalho';
+  if (el.closest('.mobile-bar')) return 'barra-fixa';
+  if (el.closest('.hero')) return 'hero';
+  const secao = el.closest('section[id], footer');
+  return secao ? (secao.id || 'rodape') : 'pagina';
+}
+
+function registrarClique(evento, dados) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: evento, ...dados });
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', evento, { ...dados, transport_type: 'beacon' });
+  }
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Contact', { method: evento, ...dados });
+  }
+}
+
+function initTracking() {
+  carregarAnalytics();
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    const local = localDoClique(link);
+    if (link.dataset.wa) registrarClique('whatsapp_click', { intencao: link.dataset.wa, local });
+    else if (link.hasAttribute('data-tel')) registrarClique('telefone_click', { local });
+    else if (link.href.includes('instagram.com')) registrarClique('instagram_click', { local });
+  });
+}
+
 function init() {
   initImageFallbacks();
   initWhatsAppLinks();
   initPhoneLinks();
   initConfigText();
+  initHorario();
+  initTracking();
   initBrandSheet();
   document.querySelectorAll('[data-compare]').forEach(initCompare);
   initMobileBar();
