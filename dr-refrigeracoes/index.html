@@ -99,6 +99,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
     <symbol id="i-lr" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
   </svg>
@@ -108,13 +109,13 @@
   <!-- HEADER -->
   <header class="site-header" id="topo">
     <div class="wrap header-inner">
-      <a href="#topo" class="brand" aria-label="DR Refrigerações, voltar ao início">
+      <button type="button" class="brand" aria-expanded="false" aria-controls="brand-sheet" aria-label="DR Refrigerações: ver informações da empresa">
         <img class="brand-logo" src="./assets/images/logo-dr-88.webp" alt="" width="44" height="44" decoding="async">
         <span class="brand-text">
           <span class="brand-name">DR <span>Refrigerações</span></span>
-          <span class="brand-loc">Marabá · PA</span>
+          <span class="brand-loc">Marabá · PA <svg class="icon brand-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></span>
         </span>
-      </a>
+      </button>
       <nav class="nav" aria-label="Seções da página">
         <a href="#antes-depois">Antes e depois</a>
         <a href="#servicos">Serviços</a>
@@ -125,7 +126,42 @@
         <span><span class="hide-xs">Chamar no </span>WhatsApp</span>
       <span class="sr-only"> (abre o WhatsApp)</span></a>
     </div>
+
+    <!-- Painel "puxar para baixo" com mais informações da empresa -->
+    <div class="brand-sheet" id="brand-sheet" role="region" aria-labelledby="sheet-title" inert>
+      <div class="brand-sheet-scroll">
+        <div class="wrap brand-sheet-inner">
+          <div class="sheet-intro">
+            <img class="sheet-logo" src="./assets/images/logo-dr-88.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <div>
+              <p class="sheet-title" id="sheet-title" tabindex="-1">DR Refrigerações</p>
+              <p class="sheet-desc">Conserto, manutenção e higienização de ar-condicionado Split e Inverter para casas e comércios em Marabá-PA.</p>
+            </div>
+          </div>
+
+          <dl class="sheet-facts">
+            <div><dt>Técnico responsável</dt><dd data-config="tecnico">Daylon Ribeiro</dd></div>
+            <div><dt>Horário</dt><dd data-config="horarioAtendimento">Segunda a sábado, das 8h às 18h</dd></div>
+            <div><dt>Resposta</dt><dd><span data-config="tempoResposta">Resposta em 2 a 10 minutos</span> no horário de atendimento. Urgência no mesmo dia.</dd></div>
+            <div><dt>Garantia</dt><dd data-config="garantiaServicos">Garantia em todos os serviços executados</dd></div>
+            <div class="span-2"><dt>Atendemos</dt><dd><span data-config="regioes">Nova Marabá, Cidade Nova, Velha Marabá, São Félix e Morada Nova</span> e região.</dd></div>
+            <div class="span-all"><dt>Pagamento</dt><dd>Pix ou cartão na maquininha. 50% no início e 50% ao final do serviço. Visita de avaliação sem custo.</dd></div>
+          </dl>
+
+          <div class="sheet-actions">
+            <a class="btn btn-cta btn-sm" data-wa="geral" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+              Chamar no WhatsApp
+            <span class="sr-only"> (abre o WhatsApp)</span></a>
+            <a class="sheet-link" data-tel href="tel:+5594991175685"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>(94) 99117-5685</span></a>
+            <a class="sheet-link" href="https://www.instagram.com/drrefrigeracao_mab/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg><span>@drrefrigeracao_mab</span><span class="sr-only"> (Instagram, abre em nova aba)</span></a>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="sheet-grip" aria-label="Fechar informações da empresa"><span aria-hidden="true"></span></button>
+    </div>
   </header>
+  <div class="sheet-scrim" aria-hidden="true"></div>
 
   <main id="conteudo">
 

@@ -272,11 +272,133 @@ function initReveal() {
 }
 
 /* ---------- Início ---------- */
+/* ---------- Painel da marca: tocar ou arrastar a logo para baixo ---------- */
+function initBrandSheet() {
+  const brand = document.querySelector('.brand');
+  const sheet = document.getElementById('brand-sheet');
+  const scrim = document.querySelector('.sheet-scrim');
+  if (!brand || !sheet) return;
+  const grip = sheet.querySelector('.sheet-grip');
+  const titulo = sheet.querySelector('.sheet-title');
+  let aberto = false;
+  let scrollAoAbrir = 0;
+
+  const setP = (p) => {
+    sheet.style.setProperty('--p', p);
+    if (scrim) scrim.style.opacity = document.body.classList.contains('sheet-dragging') ? p : '';
+  };
+
+  function abrir(focar) {
+    aberto = true;
+    scrollAoAbrir = window.scrollY;
+    sheet.inert = false;
+    sheet.classList.add('is-open');
+    brand.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('sheet-on');
+    setP(1);
+    if (focar && titulo) titulo.focus({ preventScroll: true });
+  }
+
+  function fechar(devolverFoco) {
+    aberto = false;
+    sheet.classList.remove('is-open');
+    sheet.inert = true;
+    brand.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('sheet-on');
+    setP(0);
+    if (devolverFoco) brand.focus({ preventScroll: true });
+  }
+
+  // Arrastar: segue o dedo e decide ao soltar (passou de ~1/3 abre, senão volta)
+  let ignorarClique = false;
+  function arrastavel(alvo) {
+    let inicioY = null;
+    let arrastando = false;
+    let altura = 1;
+    let base = 0;
+    let p = 0;
+
+    alvo.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      inicioY = e.clientY;
+      arrastando = false;
+      base = aberto ? 1 : 0;
+      altura = sheet.scrollHeight || 1;
+    });
+    alvo.addEventListener('pointermove', (e) => {
+      if (inicioY === null) return;
+      const dy = e.clientY - inicioY;
+      if (!arrastando) {
+        if (Math.abs(dy) < 6) return;
+        arrastando = true;
+        alvo.setPointerCapture(e.pointerId);
+        sheet.classList.add('is-dragging');
+        document.body.classList.add('sheet-dragging');
+      }
+      p = Math.min(1, Math.max(0, base + dy / altura));
+      setP(p);
+    });
+    const soltar = () => {
+      if (inicioY === null) return;
+      inicioY = null;
+      if (!arrastando) return;
+      arrastando = false;
+      ignorarClique = true;
+      sheet.classList.remove('is-dragging');
+      document.body.classList.remove('sheet-dragging');
+      if (base === 0) (p > 0.3 ? abrir(false) : fechar(false));
+      else (p < 0.7 ? fechar(false) : abrir(false));
+    };
+    alvo.addEventListener('pointerup', soltar);
+    alvo.addEventListener('pointercancel', soltar);
+  }
+  arrastavel(brand);
+  if (grip) arrastavel(grip);
+
+  brand.addEventListener('click', (e) => {
+    if (ignorarClique) { ignorarClique = false; return; }
+    if (aberto) fechar(false);
+    else abrir(e.detail === 0); // teclado: leva o foco para o painel
+  });
+  if (grip) grip.addEventListener('click', () => {
+    if (ignorarClique) { ignorarClique = false; return; }
+    fechar(true);
+  });
+  if (scrim) scrim.addEventListener('click', () => fechar(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && aberto) fechar(true);
+  });
+  sheet.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="#"]')) fechar(false);
+  });
+  window.addEventListener('scroll', () => {
+    if (aberto && Math.abs(window.scrollY - scrollAoAbrir) > 120) fechar(false);
+  }, { passive: true });
+
+  // Dica única: o painel "espia" uma vez para mostrar que dá para puxar
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let jaViu = false;
+  try { jaViu = sessionStorage.getItem('dr-sheet-dica') === '1'; } catch (_) { /* sem storage */ }
+  if (!reduz && !jaViu) {
+    setTimeout(() => {
+      if (aberto || window.scrollY > 40) return;
+      sheet.classList.add('is-peek');
+      setP(0.12);
+      setTimeout(() => {
+        if (!aberto) setP(0);
+        setTimeout(() => sheet.classList.remove('is-peek'), 450);
+      }, 650);
+      try { sessionStorage.setItem('dr-sheet-dica', '1'); } catch (_) { /* sem storage */ }
+    }, 1400);
+  }
+}
+
 function init() {
   initImageFallbacks();
   initWhatsAppLinks();
   initPhoneLinks();
   initConfigText();
+  initBrandSheet();
   document.querySelectorAll('[data-compare]').forEach(initCompare);
   initMobileBar();
   initReveal();
