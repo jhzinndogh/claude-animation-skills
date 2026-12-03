@@ -666,6 +666,62 @@ function initOutroProblema() {
   });
 }
 
+/* ---------- Portfólio: foto ampliada com setas, teclado e deslizar ---------- */
+function initLightbox() {
+  const caixa = document.querySelector('.lightbox');
+  const links = [...document.querySelectorAll('a[data-lightbox]')];
+  if (!caixa || !links.length || typeof caixa.showModal !== 'function') return; // sem <dialog>: o link abre a foto
+  const img = caixa.querySelector('.lightbox-img');
+  const legenda = caixa.querySelector('.lightbox-cap');
+  let atual = 0;
+  let origem = null;
+
+  function mostrar(i) {
+    atual = (i + links.length) % links.length;
+    const link = links[atual];
+    const mini = link.querySelector('img');
+    img.src = (mini && mini.currentSrc) || link.href;
+    img.alt = mini ? mini.alt : '';
+    legenda.textContent = `${link.dataset.caption || ''} (${atual + 1} de ${links.length})`;
+  }
+
+  links.forEach((link, i) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      origem = link;
+      mostrar(i);
+      caixa.showModal();
+      document.body.classList.add('lightbox-on');
+    });
+  });
+
+  caixa.querySelector('.lightbox-close').addEventListener('click', () => caixa.close());
+  caixa.querySelector('.lightbox-prev').addEventListener('click', () => mostrar(atual - 1));
+  caixa.querySelector('.lightbox-next').addEventListener('click', () => mostrar(atual + 1));
+  caixa.addEventListener('click', (e) => { if (e.target === caixa) caixa.close(); });
+  caixa.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') mostrar(atual - 1);
+    if (e.key === 'ArrowRight') mostrar(atual + 1);
+  });
+  caixa.addEventListener('close', () => {
+    document.body.classList.remove('lightbox-on');
+    if (origem) origem.focus({ preventScroll: true });
+  });
+
+  // Deslizar o dedo para os lados troca de foto
+  let x0 = null;
+  let y0 = 0;
+  img.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; });
+  img.addEventListener('pointerup', (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    const dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(atual + (dx < 0 ? 1 : -1));
+  });
+  img.addEventListener('pointercancel', () => { x0 = null; });
+}
+
 function init() {
   initImageFallbacks();
   initWhatsAppLinks();
@@ -675,6 +731,7 @@ function init() {
   initTracking();
   initOutroProblema();
   initBrandSheet();
+  initLightbox();
   document.querySelectorAll('[data-compare]').forEach(initCompare);
   initMobileBar();
   initReveal();

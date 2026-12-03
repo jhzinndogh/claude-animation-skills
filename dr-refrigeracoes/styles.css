@@ -1038,13 +1038,13 @@ body:not(.passou-cta) .header-inner .btn-cta:hover { background: var(--bg-soft);
 
 /* Página própria "Outro problema" */
 .issue-page { min-height: calc(100svh - 64px); }
-.issue-page .sec-head h1 {
+.issue-page .sec-head h1, .work-page .sec-head h1 {
   font-size: clamp(1.875rem, 3.8vw, 3rem);
   line-height: 1.08;
   max-width: 20ch;
   font-weight: 400;
 }
-@media (min-width: 960px) { .issue-page .sec-head h1 { font-weight: 300; letter-spacing: -0.025em; } }
+@media (min-width: 960px) { .issue-page .sec-head h1, .work-page .sec-head h1 { font-weight: 300; letter-spacing: -0.025em; } }
 
 /* Alvos de toque de 44px nos contatos secundários (telefone, Instagram) */
 .call-alt a { display: inline-block; padding-block: 0.7rem; margin-block: -0.7rem; }
@@ -1098,11 +1098,119 @@ body:not(.passou-cta) .header-inner .btn-cta:hover { background: var(--bg-soft);
 
 /* Um único "Não achou o seu caso?" no fim da lista de serviços */
 .service-other { margin-top: -1rem; font-size: 0.9375rem; color: var(--muted); }
-.service-other a {
+.service-other a, .more-link a {
   display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px;
   font-weight: 600; color: var(--primary);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
 }
-.service-other .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
-.service-other a:hover .icon { transform: translateX(3px); }
+.service-other .icon, .more-link .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+.service-other a:hover .icon, .more-link a:hover .icon { transform: translateX(3px); }
 @media (min-width: 960px) { .service-other { grid-column: 2; margin-top: 0; padding-top: 1.75rem; } }
+
+/* ---------- Página "Trabalhos realizados" (portfólio) ---------- */
+.more-link { margin-top: 0.75rem; font-size: 0.9375rem; }
+
+.work-page .crumbs { margin-bottom: 1.5rem; }
+.work-head .sec-sub { max-width: 52ch; }
+.jobs { display: grid; gap: clamp(56px, 8vw, 96px); margin-top: clamp(36px, 5vw, 56px); }
+.job { display: grid; gap: 1.5rem; padding-top: 1.5rem; border-top: var(--line); }
+.job-kind {
+  font: 600 0.8125rem/1.2 var(--font-body);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--primary);
+}
+.job-head h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15;
+}
+.job-meta {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.6rem; font-size: 0.875rem; color: var(--muted);
+}
+.job-meta .icon { width: 16px; height: 16px; color: var(--primary); }
+.job-desc { margin-top: 0.9rem; max-width: 58ch; color: var(--muted); }
+
+.job-steps {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 0.75rem;
+  margin: 0; padding: 0; list-style: none;
+}
+.job-step { min-width: 0; }
+.job-photo {
+  position: relative; display: block;
+  aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--radius); background: var(--bg-soft);
+  cursor: zoom-in;
+}
+.job-photo picture { display: contents; }
+.job-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+.job-photo:hover img { transform: scale(1.03); }
+.job-zoom {
+  position: absolute; right: 8px; bottom: 8px;
+  display: grid; place-items: center; width: 32px; height: 32px;
+  background: rgba(255, 255, 255, 0.95); color: var(--primary);
+}
+.job-zoom .icon { width: 16px; height: 16px; }
+.job-cap { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+.job-n { display: block; margin-bottom: 0.15rem; font-weight: 600; color: var(--text); }
+.job-cta { justify-self: start; }
+@media (max-width: 479px) { .job-cta { justify-self: stretch; } }
+@media (min-width: 960px) {
+  .job { grid-template-columns: 4fr 8fr; column-gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .job-head { position: sticky; top: 96px; }
+  .job-steps { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(4, 1fr); }
+  .job-cta { grid-column: 1; grid-row: 2; }
+}
+
+.more-work {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+  margin-top: clamp(48px, 6vw, 72px); padding: 1.25rem 1.25rem;
+  background: var(--bg-soft);
+}
+.more-work > .icon { width: 24px; height: 24px; flex: none; color: var(--primary); }
+.more-work p { flex: 1 1 16rem; margin: 0; color: var(--text); }
+.more-work a {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px;
+  font-weight: 600; color: var(--primary);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+}
+.more-work a .icon { width: 16px; height: 16px; }
+
+/* Foto ampliada */
+.lightbox {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(8, 20, 34, 0.97); color: #fff;
+}
+.lightbox::backdrop { background: rgba(8, 20, 34, 0.6); }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox-figure {
+  display: grid; justify-items: center; gap: 0.75rem;
+  margin: 0; padding: 64px 16px 24px; max-width: 100%;
+}
+.lightbox-img {
+  max-width: min(100%, 900px); max-height: calc(100svh - 150px);
+  width: auto; height: auto; object-fit: contain;
+  touch-action: pan-y;
+}
+.lightbox-cap { max-width: 60ch; font-size: 0.9375rem; text-align: center; color: rgba(255, 255, 255, 0.88); }
+.lightbox-btn {
+  position: fixed; display: grid; place-items: center;
+  width: 48px; height: 48px; border: 0;
+  background: rgba(255, 255, 255, 0.12); color: #fff; cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.lightbox-btn .icon { width: 22px; height: 22px; }
+.lightbox-close { top: 12px; right: 12px; }
+.lightbox-prev, .lightbox-next { top: 50%; translate: 0 -50%; }
+.lightbox-prev { left: 12px; }
+.lightbox-prev .icon { transform: rotate(90deg); }
+.lightbox-next { right: 12px; }
+.lightbox-next .icon { transform: rotate(-90deg); }
+@media (max-width: 767px) {
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 16px; translate: none; }
+  .lightbox-figure { padding-bottom: 80px; }
+  .lightbox-img { max-height: calc(100svh - 200px); }
+}
+.lightbox :focus-visible { outline-color: #fff; }
+.lightbox-on { overflow: hidden; }
