@@ -306,6 +306,12 @@ function initBrandSheet() {
   const titulo = sheet.querySelector('.sheet-title');
   let aberto = false;
   let scrollAoAbrir = 0;
+  // Com o painel aberto, o resto da página fica fora do alcance do teclado e do leitor de tela
+  const fundo = () => document.querySelectorAll('main, footer, .mobile-bar, .nav, .header-inner > .btn-cta, .skip');
+  const bloquearFundo = (sim) => fundo().forEach((el) => {
+    if (sim) { el.dataset.sheetInert = el.inert ? '1' : '0'; el.inert = true; }
+    else if (el.dataset.sheetInert) { el.inert = el.dataset.sheetInert === '1'; delete el.dataset.sheetInert; }
+  });
 
   const setP = (p) => {
     sheet.style.setProperty('--p', p);
@@ -319,6 +325,7 @@ function initBrandSheet() {
     sheet.classList.add('is-open');
     brand.setAttribute('aria-expanded', 'true');
     document.body.classList.add('sheet-on');
+    bloquearFundo(true);
     setP(1);
     if (focar && titulo) titulo.focus({ preventScroll: true });
   }
@@ -329,6 +336,7 @@ function initBrandSheet() {
     sheet.inert = true;
     brand.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('sheet-on');
+    bloquearFundo(false);
     setP(0);
     if (devolverFoco) brand.focus({ preventScroll: true });
   }
@@ -384,6 +392,10 @@ function initBrandSheet() {
   arrastavel(brand);
   if (grip) arrastavel(grip);
 
+  // As fotos do painel começam a carregar no primeiro toque/foco na logo, antes de ele abrir
+  const preCarregar = () => sheet.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  ['pointerdown', 'pointerenter', 'focus'].forEach((ev) => brand.addEventListener(ev, preCarregar, { once: true }));
+
   // Com a página rolada, deslizar o dedo sobre a logo rola a página normalmente;
   // o "puxar para baixo" fica para o topo da página (ou para um toque).
   const ajustarToque = () => { brand.style.touchAction = window.scrollY > 8 ? 'pan-y' : 'none'; };
@@ -409,23 +421,6 @@ function initBrandSheet() {
   window.addEventListener('scroll', () => {
     if (aberto && Math.abs(window.scrollY - scrollAoAbrir) > 120) fechar(false);
   }, { passive: true });
-
-  // Dica única: o painel "espia" uma vez para mostrar que dá para puxar
-  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let jaViu = false;
-  try { jaViu = sessionStorage.getItem('dr-sheet-dica') === '1'; } catch (_) { /* sem storage */ }
-  if (!reduz && !jaViu) {
-    setTimeout(() => {
-      if (aberto || window.scrollY > 40) return;
-      sheet.classList.add('is-peek');
-      setP(0.12);
-      setTimeout(() => {
-        if (!aberto) setP(0);
-        setTimeout(() => sheet.classList.remove('is-peek'), 450);
-      }, 650);
-      try { sessionStorage.setItem('dr-sheet-dica', '1'); } catch (_) { /* sem storage */ }
-    }, 1400);
-  }
 }
 
 /* ---------- Aviso de horário: fora do expediente, avisa quando a resposta vem ---------- */
@@ -441,15 +436,23 @@ function agoraNoFuso(fuso) {
   return { dia, hora };
 }
 
-function foraDoHorario() {
+// Retorna null quando não dá para saber a hora; senão { aberto, dia, hora }
+function horarioAgora() {
   const { dias, abre, fecha, fuso } = CONFIG.expediente;
   let agora;
   try { agora = agoraNoFuso(fuso); } catch (_) { return null; }
   if (agora.dia < 0) return null;
-  const aberto = dias.includes(agora.dia) && agora.hora >= abre && agora.hora < fecha;
-  if (aberto) return null;
+  return { ...agora, aberto: dias.includes(agora.dia) && agora.hora >= abre && agora.hora < fecha };
+}
+
+// Fora do expediente: quando volta (ex.: { dia: 'amanhã', texto: 'amanhã a partir das 8h' })
+function foraDoHorario() {
+  const { dias, abre } = CONFIG.expediente;
+  const agora = horarioAgora();
+  if (!agora || agora.aberto) return null;
 
   let quando = 'hoje';
+  let diaCurto = 'hoje';
   if (!(dias.includes(agora.dia) && agora.hora < abre)) {
     let n = 1;
     while (n < 7 && !dias.includes((agora.dia + n) % 7)) n += 1;
@@ -457,15 +460,45 @@ function foraDoHorario() {
     if (n === 1) quando = 'amanhã';
     else if (prox === 0 || prox === 6) quando = `no ${DIAS[prox]}`;
     else quando = `na ${DIAS[prox]}`;
+    diaCurto = n === 1 ? 'amanhã' : DIAS[prox];
   }
   const sep = quando === 'hoje' || quando === 'amanhã' ? ' ' : ', ';
-  return `${quando}${sep}a partir das ${abre}h`; // ex.: "amanhã a partir das 8h"
+  return { dia: diaCurto, texto: `${quando}${sep}a partir das ${abre}h` };
+}
+
+// Status ao lado da logo e no topo do painel: "Aberto agora" ou "Abre amanhã às 8h"
+function mostrarStatus(fora) {
+  const agora = horarioAgora();
+  if (!agora) return; // sem relógio confiável: fica o texto padrão "Horários e contato"
+  const { abre, fecha } = CONFIG.expediente;
+  document.body.classList.add(agora.aberto ? 'status-aberto' : 'status-fechado');
+  const curto = document.querySelector('[data-brand-status]');
+  const longo = document.querySelector('[data-sheet-status]');
+  if (agora.aberto) {
+    if (curto) curto.textContent = 'Aberto agora';
+    if (longo) {
+      longo.replaceChildren();
+      const forte = document.createElement('strong');
+      forte.textContent = `Aberto agora, até as ${fecha}h.`;
+      longo.append(forte, ` ${CONFIG.tempoResposta}. Urgência no mesmo dia.`);
+    }
+  } else if (fora) {
+    if (curto) curto.textContent = `Abre ${fora.dia} às ${abre}h`;
+    if (longo) {
+      longo.replaceChildren();
+      const forte = document.createElement('strong');
+      forte.textContent = 'Fechado agora.';
+      longo.append(forte, ` Mande sua mensagem e respondemos ${fora.texto}.`);
+    }
+  }
 }
 
 // Fora do expediente, nenhuma promessa de "hoje" ou "2 a 10 minutos" fica na página
 function initHorario() {
-  const quando = foraDoHorario();
-  if (!quando) return;
+  const fora = foraDoHorario();
+  mostrarStatus(fora);
+  if (!fora) return;
+  const quando = fora.texto;
   document.body.classList.add('fora-do-horario');
   const aviso = `Fora do horário agora: mande sua mensagem e respondemos ${quando}`;
 
