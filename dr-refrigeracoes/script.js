@@ -1,0 +1,248 @@
+'use strict';
+
+/* =========================================================
+   CONFIG — edite aqui os dados do negócio.
+   Tudo na página (botões de WhatsApp, horário, bairros,
+   garantia) é lido deste objeto.
+   ========================================================= */
+const CONFIG = {
+  empresa: 'DR Refrigerações',
+  cidade: 'Marabá',
+  uf: 'PA',
+
+  // SUBSTITUIR PELO NÚMERO REAL — formato: 55 + DDD + número, só dígitos (ex.: 5594991234567)
+  whatsappNumber: '5594999999999',
+
+  horarioAtendimento: 'Segunda a Sábado — 08h às 18h',
+  garantiaServicos: 'Garantia em todos os serviços executados',
+
+  regioes: ['Nova Marabá', 'Cidade Nova', 'Velha Marabá', 'São Félix', 'Morada Nova'],
+
+  // Mensagem pré-preenchida no WhatsApp para cada intenção (atributo data-wa no HTML)
+  mensagens: {
+    geral: 'Olá, DR Refrigerações! Vim pelo site e gostaria de um orçamento para o meu ar-condicionado em Marabá.',
+    higienizacao: 'Olá, DR Refrigerações! Vim pelo site e preciso de orçamento para higienização de ar-condicionado em Marabá.',
+    conserto: 'Olá, DR Refrigerações! Vim pelo site. Meu ar-condicionado está com problema (não gela, pinga água ou faz barulho) e preciso de conserto em Marabá.',
+    preventiva: 'Olá, DR Refrigerações! Vim pelo site e quero orçamento de manutenção preventiva de ar-condicionado em Marabá.',
+    avaliacao: 'Olá, DR Refrigerações! Vim pelo site e gostaria de agendar uma avaliação técnica no local em Marabá.',
+    urgente: 'Olá, DR Refrigerações! Vim pelo site. Meu ar-condicionado está dando problema agora e preciso de atendimento o quanto antes em Marabá.',
+  },
+};
+
+/* ---------- WhatsApp ---------- */
+function buildWhatsAppUrl(servico = 'geral') {
+  const texto = CONFIG.mensagens[servico] || CONFIG.mensagens.geral;
+  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(texto)}`;
+}
+
+function initWhatsAppLinks() {
+  document.querySelectorAll('[data-wa]').forEach((link) => {
+    link.href = buildWhatsAppUrl(link.dataset.wa);
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
+}
+
+/* ---------- Textos vindos do CONFIG ---------- */
+function formatList(itens) {
+  if (itens.length < 2) return itens.join('');
+  return `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
+}
+
+function initConfigText() {
+  const valores = {
+    horarioAtendimento: CONFIG.horarioAtendimento,
+    garantiaServicos: CONFIG.garantiaServicos,
+    regioes: formatList(CONFIG.regioes),
+    ano: String(new Date().getFullYear()),
+  };
+  document.querySelectorAll('[data-config]').forEach((el) => {
+    const valor = valores[el.dataset.config];
+    if (valor) el.textContent = valor;
+  });
+}
+
+/* ---------- Fallback de imagem (enquanto as fotos não estão na pasta) ---------- */
+function escapeXml(texto) {
+  return texto.replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
+}
+
+function placeholderFor(img) {
+  const w = Number(img.getAttribute('width')) || 1200;
+  const h = Number(img.getAttribute('height')) || 900;
+  const dark = img.dataset.tone === 'dark';
+  const fundo = dark ? '#1E293B' : '#F0F7FC';
+  const traco = dark ? '#FFFFFF' : '#0B4F8A';
+  const titulo = dark ? '#FFFFFF' : '#0B4F8A';
+  const sub = dark ? '#CBD5E1' : '#475569';
+  const rotulo = escapeXml(img.dataset.placeholder || 'Foto');
+  const arquivo = escapeXml(`assets/images/${(img.getAttribute('src') || '').split('/').pop()}`);
+  const nome = img.dataset.placeholder || 'Foto';
+  const fs = Math.round(Math.min(h / 14, (w * 0.7) / (nome.length * 0.6)));
+  const subTexto = `Adicione a foto em ${arquivo}`;
+  const fsSub = Math.round(Math.min(fs * 0.5, (w * 0.7) / (subTexto.length * 0.55)));
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="p" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="22" stroke="${traco}" stroke-opacity=".09" stroke-width="2"/></pattern></defs>
+    <rect width="100%" height="100%" fill="${fundo}"/><rect width="100%" height="100%" fill="url(#p)"/>
+    <text x="50%" y="48%" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="${fs}" fill="${titulo}">${rotulo}</text>
+    <text x="50%" y="48%" dy="${Math.round(fs * 1.5)}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="${fsSub}" fill="${sub}">${subTexto}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function initImageFallbacks() {
+  document.querySelectorAll('img[data-placeholder]').forEach((img) => {
+    const trocar = () => {
+      if (img.dataset.fallback) return;
+      img.dataset.fallback = 'true';
+      img.src = placeholderFor(img);
+    };
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) trocar();
+    else img.addEventListener('error', trocar, { once: true });
+  });
+}
+
+/* ---------- Slider antes / depois ---------- */
+function initCompare(root) {
+  const frame = root.querySelector('.compare-frame');
+  const range = root.querySelector('.compare-range');
+  if (!frame || !range) return;
+
+  let interagiu = false;
+
+  const setPos = (valor) => {
+    const p = Math.min(100, Math.max(0, valor));
+    root.style.setProperty('--pos', `${p}%`);
+    range.value = String(Math.round(p));
+    range.setAttribute('aria-valuetext', `${Math.round(p)}% da foto de antes visível`);
+  };
+
+  const fromClientX = (x) => {
+    const r = frame.getBoundingClientRect();
+    setPos(((x - r.left) / r.width) * 100);
+  };
+
+  // Ponteiro (mouse, toque e caneta).
+  // No toque, só move depois de um arraste horizontal, para não atrapalhar a rolagem.
+  let ativo = false;
+  let moveu = false;
+  let tipo = 'mouse';
+
+  frame.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    interagiu = true;
+    root.classList.remove('is-sweeping');
+    ativo = true;
+    moveu = false;
+    tipo = e.pointerType;
+    frame.setPointerCapture(e.pointerId);
+    root.classList.add('is-dragging');
+    if (tipo === 'mouse') fromClientX(e.clientX);
+  });
+
+  frame.addEventListener('pointermove', (e) => {
+    if (!ativo) return;
+    moveu = true;
+    fromClientX(e.clientX);
+  });
+
+  const encerrar = (e) => {
+    if (!ativo) return;
+    if (e.type === 'pointerup' && !moveu && tipo !== 'mouse') fromClientX(e.clientX);
+    ativo = false;
+    root.classList.remove('is-dragging');
+  };
+  frame.addEventListener('pointerup', encerrar);
+  frame.addEventListener('pointercancel', encerrar);
+
+  // Teclado / leitor de tela
+  range.addEventListener('input', () => {
+    interagiu = true;
+    root.classList.remove('is-sweeping');
+    setPos(Number(range.value));
+  });
+
+  setPos(Number(range.value));
+
+  // Momento de entrada: a divisória começa quase toda no "antes"
+  // e desliza até o meio, revelando a turbina limpa.
+  const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduzMovimento || !('IntersectionObserver' in window)) return;
+
+  setPos(86);
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      io.disconnect();
+      if (interagiu) return;
+      root.classList.add('is-sweeping');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setPos(50));
+      });
+      window.setTimeout(() => root.classList.remove('is-sweeping'), 1200);
+    });
+  }, { threshold: 0.55 });
+  io.observe(frame);
+}
+
+/* ---------- Barra fixa mobile ---------- */
+function initMobileBar() {
+  const bar = document.querySelector('.mobile-bar');
+  const hero = document.querySelector('.hero');
+  const final = document.querySelector('.final');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+
+  let heroVisivel = true;
+  let finalVisivel = false;
+
+  const atualizar = () => {
+    const mostrar = !heroVisivel && !finalVisivel;
+    bar.classList.toggle('is-visible', mostrar);
+    bar.toggleAttribute('inert', !mostrar);
+    bar.setAttribute('aria-hidden', String(!mostrar));
+  };
+
+  new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizar(); }).observe(hero);
+  if (final) {
+    new IntersectionObserver(([e]) => { finalVisivel = e.isIntersecting; atualizar(); }).observe(final);
+  }
+}
+
+/* ---------- Entrada suave das seções ---------- */
+function initReveal() {
+  const itens = document.querySelectorAll('[data-reveal]');
+  const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduzMovimento || !('IntersectionObserver' in window)) {
+    itens.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      entrada.target.classList.add('is-in');
+      io.unobserve(entrada.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  itens.forEach((el) => io.observe(el));
+}
+
+/* ---------- Início ---------- */
+function init() {
+  initImageFallbacks();
+  initWhatsAppLinks();
+  initConfigText();
+  document.querySelectorAll('[data-compare]').forEach(initCompare);
+  initMobileBar();
+  initReveal();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
