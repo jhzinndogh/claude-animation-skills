@@ -17,7 +17,7 @@ const CONFIG = {
   telefone: '(94) 99117-5685',
 
   horarioAtendimento: 'Segunda a sábado, das 8h às 18h',
-  garantiaServicos: 'Garantia de 7 dias em todos os serviços',
+  garantiaServicos: 'Garantia em todos os serviços executados',
   tempoResposta: 'Resposta em 2 a 10 minutos',
   tecnico: 'Daylon Ribeiro',
 
@@ -43,6 +43,8 @@ const CONFIG = {
     preventiva: 'Olá, DR Refrigerações! Vim pelo site e quero orçamento de manutenção preventiva de ar-condicionado em Marabá.',
     avaliacao: 'Olá, DR Refrigerações! Vim pelo site e gostaria de agendar uma avaliação técnica no local em Marabá.',
     urgente: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento hoje em Marabá.',
+    // Usada no lugar da "urgente" fora do horário (não promete "hoje")
+    urgenteForaDoHorario: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento o quanto antes em Marabá.',
     outro: 'Olá, DR Refrigerações! Vim pelo site e quero um orçamento para um problema específico no meu ar-condicionado.',
   },
 };
@@ -432,7 +434,7 @@ function agoraNoFuso(fuso) {
   return { dia, hora };
 }
 
-function mensagemForaDoHorario() {
+function foraDoHorario() {
   const { dias, abre, fecha, fuso } = CONFIG.expediente;
   let agora;
   try { agora = agoraNoFuso(fuso); } catch (_) { return null; }
@@ -450,19 +452,34 @@ function mensagemForaDoHorario() {
     else quando = `na ${DIAS[prox]}`;
   }
   const sep = quando === 'hoje' || quando === 'amanhã' ? ' ' : ', ';
-  return `Fora do horário agora: mande sua mensagem e respondemos ${quando}${sep}a partir das ${abre}h`;
+  return `${quando}${sep}a partir das ${abre}h`; // ex.: "amanhã a partir das 8h"
 }
 
+// Fora do expediente, nenhuma promessa de "hoje" ou "2 a 10 minutos" fica na página
 function initHorario() {
-  const msg = mensagemForaDoHorario();
-  if (!msg) return;
+  const quando = foraDoHorario();
+  if (!quando) return;
+  document.body.classList.add('fora-do-horario');
+  const aviso = `Fora do horário agora: mande sua mensagem e respondemos ${quando}`;
+
   document.querySelectorAll('[data-status]').forEach((el) => {
-    if (el.dataset.status === 'prefixo') {
-      el.textContent = `${msg} · `;
-      el.hidden = false;
+    const tipo = el.dataset.status;
+    if (tipo === 'urgente') {
+      el.textContent = 'Aparelho parou de vez? Deixe a mensagem e respondemos ';
+      const forte = document.createElement('strong');
+      forte.textContent = quando;
+      el.append(forte, '.');
+    } else if (tipo === 'titulo') {
+      el.textContent = 'Deixe o pedido pronto.';
+    } else if (tipo === 'final' || tipo === 'painel') {
+      el.textContent = `${aviso}.`;
     } else {
-      el.textContent = msg;
+      el.textContent = aviso;
     }
+  });
+
+  document.querySelectorAll('[data-wa="urgente"]').forEach((link) => {
+    link.href = buildWhatsAppUrl('urgenteForaDoHorario');
   });
 }
 
@@ -569,7 +586,7 @@ function initOutroProblema() {
     linhas.push(`Serviço: ${NOMES_SERVICO[tipo.value] || NOMES_SERVICO.outro}`);
     linhas.push(`Problema: ${texto}`);
     if (local.value.trim()) linhas.push(`Onde fica o aparelho: ${local.value.trim()}`);
-    linhas.push(`Meu bairro: ${bairro.value.trim()}`);
+    if (bairro.value.trim()) linhas.push(`Meu bairro: ${bairro.value.trim()}`);
     linhas.push('', '(Vou mandar uma foto do aparelho e da etiqueta.)');
     const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(linhas.join('\n'))}`;
 
@@ -581,6 +598,19 @@ function initOutroProblema() {
     document.body.appendChild(a);
     a.click();
     a.remove();
+
+    // Retorno na tela: confirma e oferece o link caso o WhatsApp não tenha aberto
+    const status = form.querySelector('#form-status');
+    if (status) {
+      status.textContent = 'Abrimos o WhatsApp com a sua mensagem. Não abriu? ';
+      const link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Toque aqui para abrir';
+      status.appendChild(link);
+      status.hidden = false;
+    }
   });
 
   // No celular, a barra fixa some enquanto a pessoa preenche

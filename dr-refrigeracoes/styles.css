@@ -1047,3 +1047,22 @@ body:not(.bar-on) .header-inner .btn-cta:hover { background: var(--bg-soft); col
   .hero-actions .hero-more { order: 6; align-self: flex-start; margin-top: 0.5rem; }
   .hero-copy > .hero-facts { order: 7; }
 }
+
+/* Faixa de urgência com ação explícita */
+.urgent-go {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-left: 0.15rem;
+  font-weight: 600; color: var(--cta);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+.urgent-go .icon { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+.urgent-link:hover .urgent-go .icon { transform: translateX(3px); }
+
+/* Fora do horário: o aviso ao lado do botão ganha contraste de texto principal */
+.fora-do-horario .call-alt [data-status] { color: var(--text); font-weight: 500; }
+
+/* Retorno depois de enviar o formulário */
+.form-status { font: 500 0.9375rem/1.5 var(--font-body); color: var(--text); }
+.form-status a { color: var(--primary); font-weight: 600; text-underline-offset: 0.25em; }
+.urgent-text { flex: 1 1 auto; min-width: 0; }

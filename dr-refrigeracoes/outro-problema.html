@@ -97,7 +97,7 @@
           <dl class="sheet-facts">
             <div><dt>Técnico responsável</dt><dd class="tech-dd"><picture><source srcset="./assets/images/tecnico-daylon.webp" type="image/webp"><img class="tech-photo tech-photo--xs" src="./assets/images/tecnico-daylon.jpg" alt="" width="36" height="36" loading="lazy" decoding="async"></picture><span data-config="tecnico">Daylon Ribeiro</span></dd></div>
             <div><dt>Horário</dt><dd data-config="horarioAtendimento">Segunda a sábado, das 8h às 18h</dd></div>
-            <div><dt>Resposta</dt><dd><span data-config="tempoResposta">Resposta em 2 a 10 minutos</span> no horário de atendimento. Urgência no mesmo dia.</dd></div>
+            <div><dt>Resposta</dt><dd data-status="painel"><span data-config="tempoResposta">Resposta em 2 a 10 minutos</span> no horário de atendimento. Urgência no mesmo dia.</dd></div>
             <div><dt>Garantia</dt><dd data-config="garantiaServicos">Garantia em todos os serviços executados</dd></div>
             <div class="span-2"><dt>Atendemos</dt><dd><span data-config="regioes">Nova Marabá, Cidade Nova, Velha Marabá, São Félix e Morada Nova</span> e região.</dd></div>
             <div class="span-all"><dt>Pagamento</dt><dd>Pix ou cartão na maquininha. 50% no início e 50% ao final do serviço. Visita de avaliação sem custo.</dd></div>
@@ -171,6 +171,7 @@
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
             Enviar pelo WhatsApp<span class="sr-only"> (abre o WhatsApp)</span>
           </button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
           <p class="form-note">Nada é enviado sem você confirmar: o WhatsApp abre com a sua mensagem já escrita.</p>
         </form>
       </div>
