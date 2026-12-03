@@ -17,24 +17,29 @@ const CONFIG = {
   telefone: '(94) 99117-5685',
 
   horarioAtendimento: 'Segunda a Sábado — 08h às 18h',
-  garantiaServicos: 'Garantia em todos os serviços executados',
+  garantiaServicos: 'Garantia de 7 dias em todos os serviços',
+  tempoResposta: 'Resposta em 2 a 10 minutos',
+  tecnico: 'Daylon Ribeiro',
 
   regioes: ['Nova Marabá', 'Cidade Nova', 'Velha Marabá', 'São Félix', 'Morada Nova'],
 
   // Mensagem pré-preenchida no WhatsApp para cada intenção (atributo data-wa no HTML)
+  // Final de toda mensagem: já pede o bairro e avisa da foto, para o orçamento sair mais rápido
+  rodapeMensagem: '\n\nMeu bairro: \n(Vou mandar uma foto do aparelho e da etiqueta.)',
+
   mensagens: {
     geral: 'Olá, DR Refrigerações! Vim pelo site e gostaria de um orçamento para o meu ar-condicionado em Marabá.',
     higienizacao: 'Olá, DR Refrigerações! Vim pelo site e preciso de orçamento para higienização de ar-condicionado em Marabá.',
     conserto: 'Olá, DR Refrigerações! Vim pelo site. Meu ar-condicionado está com problema (não gela, pinga água ou faz barulho) e preciso de conserto em Marabá.',
     preventiva: 'Olá, DR Refrigerações! Vim pelo site e quero orçamento de manutenção preventiva de ar-condicionado em Marabá.',
     avaliacao: 'Olá, DR Refrigerações! Vim pelo site e gostaria de agendar uma avaliação técnica no local em Marabá.',
-    urgente: 'Olá, DR Refrigerações! Vim pelo site. Meu ar-condicionado está dando problema agora e preciso de atendimento o quanto antes em Marabá.',
+    urgente: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento hoje em Marabá.',
   },
 };
 
 /* ---------- WhatsApp ---------- */
 function buildWhatsAppUrl(servico = 'geral') {
-  const texto = CONFIG.mensagens[servico] || CONFIG.mensagens.geral;
+  const texto = (CONFIG.mensagens[servico] || CONFIG.mensagens.geral) + CONFIG.rodapeMensagem;
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(texto)}`;
 }
 
@@ -66,6 +71,8 @@ function initConfigText() {
   const valores = {
     horarioAtendimento: CONFIG.horarioAtendimento,
     garantiaServicos: CONFIG.garantiaServicos,
+    tempoResposta: CONFIG.tempoResposta,
+    tecnico: CONFIG.tecnico,
     regioes: formatList(CONFIG.regioes),
     ano: String(new Date().getFullYear()),
   };
