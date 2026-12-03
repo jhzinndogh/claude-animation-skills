@@ -929,3 +929,14 @@ body:not(.bar-on) .header-inner .btn-cta:hover { background: var(--bg-soft); col
   .sheet-facts .span-all { grid-column: 1 / -1; }
   .sheet-actions { grid-column: 1; align-self: end; flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Foto do técnico ---------- */
+.tech { display: flex; align-items: flex-start; gap: 1rem; margin: 1.25rem 0 2rem; }
+.tech .final-lead { margin: 0; }
+.tech-photo { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; background: var(--bg-soft); }
+.tech-photo--sm { width: 44px; height: 44px; }
+.tech-photo--xs { width: 36px; height: 36px; }
+.tech-dd { display: flex; align-items: center; gap: 0.75rem; }
+.sheet-facts .tech-dd { gap: 0.6rem; }
+@media (min-width: 960px) { .tech-photo:not(.tech-photo--sm):not(.tech-photo--xs) { width: 72px; height: 72px; } }
+.tech > picture, .tech-dd > picture { display: block; flex: none; line-height: 0; }
