@@ -126,6 +126,9 @@ function initImageFallbacks() {
       if (img.dataset.fallback) return;
       img.dataset.fallback = 'true';
       if (local) {
+        if (img.parentElement && img.parentElement.tagName === 'PICTURE') {
+          img.parentElement.querySelectorAll('source').forEach((src) => src.remove());
+        }
         img.src = placeholderFor(img);
         return;
       }
@@ -150,6 +153,9 @@ function initCompare(root) {
     root.style.setProperty('--pos', `${p}%`);
     range.value = String(Math.round(p));
     range.setAttribute('aria-valuetext', `${Math.round(p)}% da foto de antes visível`);
+    // Etiqueta some quando o lado dela fica estreito demais (evita "Antes" sobre a foto limpa)
+    root.classList.toggle('hide-before', p < 32);
+    root.classList.toggle('hide-after', p > 68);
   };
 
   const fromClientX = (x) => {
@@ -235,6 +241,7 @@ function initMobileBar() {
     bar.classList.toggle('is-visible', mostrar);
     bar.toggleAttribute('inert', !mostrar);
     bar.setAttribute('aria-hidden', String(!mostrar));
+    document.body.classList.toggle('bar-on', mostrar);
   };
 
   new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizar(); }).observe(hero);

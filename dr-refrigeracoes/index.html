@@ -24,8 +24,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/images/split-finalizado.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/images/split-finalizado.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -109,7 +109,7 @@
   <header class="site-header" id="topo">
     <div class="wrap header-inner">
       <a href="#topo" class="brand" aria-label="DR Refrigerações, voltar ao início">
-        <img class="brand-logo" src="./assets/images/logo-dr.png" alt="" width="44" height="44" decoding="async">
+        <img class="brand-logo" src="./assets/images/logo-dr-88.webp" alt="" width="44" height="44" decoding="async">
         <span class="brand-text">
           <span class="brand-name">DR <span>Refrigerações</span></span>
           <span class="brand-loc">Marabá · PA</span>
@@ -162,10 +162,10 @@
         </div>
 
         <figure class="media hero-media">
-          <img src="./assets/images/split-finalizado.jpg"
+          <picture><source srcset="./assets/images/split-finalizado.webp" type="image/webp"><img src="./assets/images/split-finalizado.jpg"
                alt="Ar-condicionado split branco, limpo e higienizado, instalado na parede após o serviço da DR Refrigerações"
                width="900" height="1601" fetchpriority="high" decoding="async"
-               data-placeholder="Split higienizado">
+               data-placeholder="Split higienizado"></picture>
           <figcaption><span>Resultado final</span><span>Split higienizado</span></figcaption>
         </figure>
       </div>
@@ -181,14 +181,14 @@
         <div class="ba-grid">
           <div class="compare" data-compare data-reveal>
             <div class="compare-frame">
-              <img class="compare-after" src="./assets/images/turbina-depois.jpg"
+              <picture><source srcset="./assets/images/turbina-depois.webp" type="image/webp"><img class="compare-after" src="./assets/images/turbina-depois.jpg"
                    alt="Depois: a mesma turbina azul completamente higienizada e remontada na calha do aparelho"
                    width="900" height="1200" loading="lazy" decoding="async"
-                   data-placeholder="Depois · turbina higienizada">
-              <img class="compare-before" src="./assets/images/turbina-antes.jpg"
+                   data-placeholder="Depois · turbina higienizada"></picture>
+              <picture><source srcset="./assets/images/turbina-antes.webp" type="image/webp"><img class="compare-before" src="./assets/images/turbina-antes.jpg"
                    alt="Antes: turbina interna do ar-condicionado tomada por poeira escura e mofo acumulado"
                    width="900" height="910" loading="lazy" decoding="async"
-                   data-placeholder="Antes · turbina com mofo" data-tone="dark">
+                   data-placeholder="Antes · turbina com mofo" data-tone="dark"></picture>
               <span class="tag tag-before" aria-hidden="true">Antes · Mofo e obstrução</span>
               <span class="tag tag-after" aria-hidden="true">Depois · Higienização completa</span>
               <div class="compare-handle" aria-hidden="true">
@@ -285,24 +285,27 @@
         </header>
 
         <ol class="service-list" data-reveal>
-          <li class="service-row">
+          <li class="service-row service-row--featured">
             <span class="service-num">01</span>
             <div class="service-body">
-              <h3>Higienização e limpeza profunda</h3>
-              <p>Desmontagem da turbina, bandeja e filtros para remoção total de fungos, bactérias, mau cheiro e sujeira acumulada.</p>
+              <h3>Conserto e manutenção corretiva</h3>
+              <p>Diagnóstico técnico para aparelho que não gela, pinga água, faz barulho, desarma ou apresenta falha elétrica ou de gás. Atendimento no mesmo dia em caso de urgência.</p>
+              <ul class="symptoms" aria-label="Sinais comuns">
+                <li>Não gela</li><li>Pinga água</li><li>Barulho</li><li>Desarma</li><li>Mau cheiro</li>
+              </ul>
             </div>
-            <a class="service-link" data-wa="higienizacao" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener" aria-label="Orçar higienização e limpeza profunda (abre o WhatsApp)">
-              Orçar este serviço <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <a class="service-link" data-wa="conserto" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
+              Orçar conserto<span class="sr-only"> (abre o WhatsApp)</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </li>
           <li class="service-row">
             <span class="service-num">02</span>
             <div class="service-body">
-              <h3>Conserto e manutenção corretiva</h3>
-              <p>Diagnóstico técnico para aparelho que não gela, pinga água, faz barulho, desarma ou apresenta falha elétrica ou de gás.</p>
+              <h3>Higienização e limpeza profunda</h3>
+              <p>Desmontagem da turbina, bandeja e filtros para remoção total de fungos, bactérias, mau cheiro e sujeira acumulada.</p>
             </div>
-            <a class="service-link" data-wa="conserto" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener" aria-label="Orçar conserto e manutenção corretiva (abre o WhatsApp)">
-              Orçar este serviço <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <a class="service-link" data-wa="higienizacao" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
+              Orçar higienização<span class="sr-only"> (abre o WhatsApp)</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </li>
           <li class="service-row">
@@ -311,8 +314,8 @@
               <h3>Manutenção preventiva residencial e comercial</h3>
               <p>Revisão completa e periódica para evitar quebras no pico do calor e manter lojas, clínicas e escritórios funcionando.</p>
             </div>
-            <a class="service-link" data-wa="preventiva" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener" aria-label="Orçar manutenção preventiva (abre o WhatsApp)">
-              Orçar este serviço <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <a class="service-link" data-wa="preventiva" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
+              Orçar preventiva<span class="sr-only"> (abre o WhatsApp)</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </li>
           <li class="service-row">
@@ -321,8 +324,8 @@
               <h3>Avaliação técnica no local</h3>
               <p>A visita de avaliação não é cobrada. Diagnóstico transparente antes de qualquer reparo, sem surpresas na hora do pagamento.</p>
             </div>
-            <a class="service-link" data-wa="avaliacao" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener" aria-label="Agendar avaliação técnica (abre o WhatsApp)">
-              Orçar este serviço <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <a class="service-link" data-wa="avaliacao" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
+              Agendar avaliação grátis<span class="sr-only"> (abre o WhatsApp)</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
           </li>
         </ol>
@@ -333,10 +336,10 @@
     <section class="section process" id="processo" aria-labelledby="proc-title">
       <div class="wrap process-grid">
         <figure class="media process-media" data-reveal>
-          <img src="./assets/images/processo-lavagem.jpg"
+          <picture><source srcset="./assets/images/processo-lavagem.webp" type="image/webp"><img src="./assets/images/processo-lavagem.jpg"
                alt="Técnico da DR Refrigerações desmontando e lavando a turbina azul e a bandeja do ar-condicionado em campo"
                width="900" height="1585" loading="lazy" decoding="async"
-               data-placeholder="Desmontagem e lavagem em campo">
+               data-placeholder="Desmontagem e lavagem em campo"></picture>
           <figcaption><span>Em campo</span><span>Turbina e bandeja desmontadas</span></figcaption>
         </figure>
 
@@ -467,7 +470,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-brand"><img src="./assets/images/logo-dr.png" alt="" width="32" height="32" loading="lazy" decoding="async">© <span data-config="ano">2026</span> DR Refrigerações — Marabá, PA</p>
+      <p class="footer-brand"><img src="./assets/images/logo-dr-88.webp" alt="" width="32" height="32" loading="lazy" decoding="async">© <span data-config="ano">2026</span> DR Refrigerações — Marabá, PA</p>
       <ul class="footer-links">
         <li><a data-tel href="tel:+5594991175685"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>(94) 99117-5685</a></li>
         <li><a href="https://www.instagram.com/drrefrigeracao_mab/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-insta"/></svg>@drrefrigeracao_mab<span class="sr-only"> (Instagram, abre em nova aba)</span></a></li>
@@ -477,10 +480,6 @@
 
   <!-- Barra fixa mobile (aparece depois do hero) -->
   <div class="mobile-bar" aria-hidden="true" inert>
-    <div class="mobile-bar-text">
-      <strong>Orçamento rápido</strong>
-      <span>Marabá-PA</span>
-    </div>
     <a class="btn btn-wa" data-wa="geral" href="https://wa.me/5594991175685?text=Ol%C3%A1%2C%20DR%20Refrigera%C3%A7%C3%B5es%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20o%20meu%20ar-condicionado%20em%20Marab%C3%A1." target="_blank" rel="noopener">
       <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
       Chamar no WhatsApp
