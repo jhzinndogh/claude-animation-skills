@@ -249,7 +249,7 @@ h1, h2, h3 {
   .hero-copy { display: flex; flex-direction: column; justify-content: center; }
 }
 .hero h1 {
-  font-size: clamp(2.25rem, 5.3vw, 4.25rem);
+  font-size: clamp(2.05rem, 5.3vw + 0.4rem, 4.25rem);
   line-height: 1.02;
   max-width: 17ch;
 }
