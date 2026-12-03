@@ -239,9 +239,11 @@ function initCompare(root) {
 /* ---------- Barra fixa mobile ---------- */
 function initMobileBar() {
   const bar = document.querySelector('.mobile-bar');
-  const hero = document.querySelector('.hero');
+  // Observa o botão laranja do topo (não o topo inteiro): se ele não está na tela,
+  // seja porque a pessoa rolou ou porque o celular é baixo, a barra aparece.
+  const ctaTopo = document.querySelector('.hero .btn-cta') || document.querySelector('.hero');
   const final = document.querySelector('.final');
-  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  if (!bar || !ctaTopo || !('IntersectionObserver' in window)) return;
 
   let heroVisivel = true;
   let finalVisivel = false;
@@ -254,7 +256,10 @@ function initMobileBar() {
     document.body.classList.toggle('bar-on', mostrar);
   };
 
-  new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; atualizar(); }).observe(hero);
+  new IntersectionObserver(([e]) => {
+    heroVisivel = e.isIntersecting && e.intersectionRatio >= 0.9;
+    atualizar();
+  }, { threshold: [0, 0.9, 1] }).observe(ctaTopo);
   if (final) {
     new IntersectionObserver(([e]) => { finalVisivel = e.isIntersecting; atualizar(); }).observe(final);
   }
@@ -323,6 +328,7 @@ function initBrandSheet() {
   let ignorarClique = false;
   function arrastavel(alvo) {
     let inicioY = null;
+    let inicioX = 0;
     let arrastando = false;
     let altura = 1;
     let base = 0;
@@ -331,6 +337,7 @@ function initBrandSheet() {
     alvo.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       inicioY = e.clientY;
+      inicioX = e.clientX;
       arrastando = false;
       base = aberto ? 1 : 0;
       altura = sheet.scrollHeight || 1;
@@ -339,7 +346,10 @@ function initBrandSheet() {
       if (inicioY === null) return;
       const dy = e.clientY - inicioY;
       if (!arrastando) {
-        if (Math.abs(dy) < 6) return;
+        const dx = e.clientX - inicioX;
+        if (Math.abs(dy) < 12) return;
+        // Só vale um puxão claramente vertical; fechado, só para baixo
+        if (Math.abs(dy) < Math.abs(dx) * 1.5 || (base === 0 && dy < 0)) { inicioY = null; return; }
         arrastando = true;
         alvo.setPointerCapture(e.pointerId);
         sheet.classList.add('is-dragging');
@@ -364,6 +374,12 @@ function initBrandSheet() {
   }
   arrastavel(brand);
   if (grip) arrastavel(grip);
+
+  // Com a página rolada, deslizar o dedo sobre a logo rola a página normalmente;
+  // o "puxar para baixo" fica para o topo da página (ou para um toque).
+  const ajustarToque = () => { brand.style.touchAction = window.scrollY > 8 ? 'pan-y' : 'none'; };
+  ajustarToque();
+  window.addEventListener('scroll', ajustarToque, { passive: true });
 
   brand.addEventListener('click', (e) => {
     if (ignorarClique) { ignorarClique = false; return; }
