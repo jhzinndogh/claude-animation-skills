@@ -11,7 +11,8 @@
   --bg: #FFFFFF;
   --bg-soft: #F0F7FC;
   --text: #1E293B;
-  --muted: #64748B;
+  --muted: #475569;
+  --navy: #0F2A44;
   --cta: #C2410C;
   --cta-hover: #9A3412;
   --whatsapp: #25D366;
@@ -40,9 +41,7 @@
   interpolate-size: allow-keywords;
 }
 
-/* Seções sobre o fundo gelo usam o texto principal no lugar do cinza
-   para manter contraste AA. */
-.section--soft { --muted: var(--text); background: var(--bg-soft); }
+.section--soft { background: var(--bg-soft); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -579,7 +578,7 @@ h1, h2, h3 {
 /* ---------- 05 · CTA final ---------- */
 .final {
   padding-block: var(--section);
-  background: var(--primary);
+  background: var(--navy);
   color: #fff;
 }
 .final-grid { display: grid; gap: 2.5rem; }
@@ -604,14 +603,16 @@ h1, h2, h3 {
 }
 .final-list .icon { color: var(--ice); }
 .final :focus-visible { outline-color: #fff; }
-.final ::selection { background: #fff; color: var(--primary); }
+.final ::selection, .site-footer ::selection { background: #fff; color: var(--navy); }
+.site-footer :focus-visible { outline-color: #fff; }
 
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 2rem 0;
-  border-top: var(--line);
+  background: var(--navy);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.875rem;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.78);
 }
 .footer-brand { display: flex; align-items: center; gap: 0.6rem; }
 .footer-brand img { width: 32px; height: 32px; border-radius: 50%; }
