@@ -217,6 +217,27 @@ h1, h2, h3 {
   .nav a:hover { color: var(--primary); border-color: var(--ice); }
 }
 
+/* ---------- "ou ligue" (alternativa ao WhatsApp) ---------- */
+.call-alt { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted); }
+.call-alt a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+.call-alt a:hover { color: var(--primary); }
+.call-alt--dark { color: rgba(255, 255, 255, 0.82); }
+.call-alt--dark a { color: #fff; }
+.call-alt--dark a:hover { color: var(--ice); }
+
+/* Foto ausente no site publicado: some a área e o texto ocupa a largura */
+.media.is-missing, .compare.is-missing { display: none; }
+.hero-grid:has(.hero-media.is-missing),
+.ba-grid:has(.compare.is-missing),
+.process-grid:has(.process-media.is-missing) { grid-template-columns: 1fr; }
+
 /* ---------- Mídia (fotos) ---------- */
 .media {
   position: relative;

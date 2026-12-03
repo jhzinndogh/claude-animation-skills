@@ -13,6 +13,9 @@ const CONFIG = {
   // Número do WhatsApp — formato: 55 + DDD + número, só dígitos
   whatsappNumber: '5594991175685',
 
+  // Telefone exibido no "ou ligue" (o link tel: usa o whatsappNumber)
+  telefone: '(94) 99117-5685',
+
   horarioAtendimento: 'Segunda a Sábado — 08h às 18h',
   garantiaServicos: 'Garantia em todos os serviços executados',
 
@@ -35,11 +38,20 @@ function buildWhatsAppUrl(servico = 'geral') {
   return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(texto)}`;
 }
 
+// O HTML já traz o link completo com a mensagem geral (funciona mesmo sem JS).
+// Aqui o JS só troca pela mensagem específica de cada botão.
 function initWhatsAppLinks() {
   document.querySelectorAll('[data-wa]').forEach((link) => {
     link.href = buildWhatsAppUrl(link.dataset.wa);
     link.target = '_blank';
     link.rel = 'noopener';
+  });
+}
+
+function initPhoneLinks() {
+  document.querySelectorAll('[data-tel]').forEach((link) => {
+    link.href = `tel:+${CONFIG.whatsappNumber}`;
+    link.textContent = CONFIG.telefone;
   });
 }
 
@@ -92,12 +104,25 @@ function placeholderFor(img) {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+// No seu computador (localhost) a foto faltando vira um aviso com o nome do arquivo.
+// No site publicado, a área da foto é escondida para o cliente nunca ver o aviso.
+function isLocalPreview() {
+  const host = window.location.hostname;
+  return window.location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '';
+}
+
 function initImageFallbacks() {
+  const local = isLocalPreview();
   document.querySelectorAll('img[data-placeholder]').forEach((img) => {
     const trocar = () => {
       if (img.dataset.fallback) return;
       img.dataset.fallback = 'true';
-      img.src = placeholderFor(img);
+      if (local) {
+        img.src = placeholderFor(img);
+        return;
+      }
+      const bloco = img.closest('.compare, .media');
+      if (bloco) bloco.classList.add('is-missing');
     };
     if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) trocar();
     else img.addEventListener('error', trocar, { once: true });
@@ -235,6 +260,7 @@ function initReveal() {
 function init() {
   initImageFallbacks();
   initWhatsAppLinks();
+  initPhoneLinks();
   initConfigText();
   document.querySelectorAll('[data-compare]').forEach(initCompare);
   initMobileBar();
