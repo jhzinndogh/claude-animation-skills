@@ -25,7 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/images/split-finalizado.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/hero-antes-depois.webp" type="image/webp" media="(max-width: 959px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/split-finalizado.webp" type="image/webp" media="(min-width: 960px)" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -200,10 +201,12 @@
         </div>
 
         <figure class="media hero-media">
-          <picture><source srcset="./assets/images/split-finalizado.webp" type="image/webp"><img src="./assets/images/split-finalizado.jpg"
-               alt="Ar-condicionado split branco, limpo e higienizado, instalado na parede após o serviço da DR Refrigerações"
+          <picture><source media="(max-width: 959px)" srcset="./assets/images/hero-antes-depois.webp" type="image/webp"><source media="(max-width: 959px)" srcset="./assets/images/hero-antes-depois.jpg"><source srcset="./assets/images/split-finalizado.webp" type="image/webp"><img src="./assets/images/split-finalizado.jpg"
+               alt="Resultado do serviço da DR Refrigerações: turbina tomada por mofo antes e a mesma peça azul e limpa depois da higienização; split limpo instalado na parede"
                width="900" height="1601" fetchpriority="high" decoding="async"
                data-placeholder="Split higienizado"></picture>
+          <span class="tag hero-tag hero-tag--antes" aria-hidden="true">Antes</span>
+          <span class="tag hero-tag hero-tag--depois" aria-hidden="true">Depois</span>
           <figcaption><span>Resultado final</span><span>Split higienizado</span></figcaption>
         </figure>
       </div>

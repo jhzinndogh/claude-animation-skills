@@ -402,7 +402,15 @@ h1, h2, h3 {
   aspect-ratio: 16 / 10;
 }
 .hero-media img { object-position: 50% 17%; }
-@media (max-width: 959px) { .hero-media figcaption { display: none; } }
+@media (max-width: 959px) {
+  .hero-media figcaption { display: none; }
+  /* No celular a faixa mostra a prova: a turbina antes e depois, lado a lado */
+  .hero-media img { object-position: 50% 50%; }
+}
+.hero-tag { bottom: 10px; padding: 0.4rem 0.6rem; font-weight: 600; }
+.hero-tag--antes { left: calc(var(--gutter) - 6px); }
+.hero-tag--depois { right: calc(var(--gutter) - 6px); color: var(--primary); }
+@media (min-width: 960px) { .hero-tag { display: none; } }
 @media (max-width: 959px) { .hero-media { aspect-ratio: 2 / 1; } }
 @media (max-width: 959px) and (max-height: 700px) { .hero-media { aspect-ratio: 5 / 2; } }
 @media (min-width: 960px) {
@@ -435,7 +443,9 @@ h1, h2, h3 {
   margin-top: clamp(36px, 5vw, 64px);
 }
 @media (min-width: 960px) {
-  .ba-grid { grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  /* No desktop a prova ganha o maior espaço da seção */
+  .ba-grid { grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 80px); align-items: center; }
+  .ba .compare-frame { aspect-ratio: 1 / 1; max-height: calc(100svh - 120px); }
 }
 
 .compare { --pos: 50%; }
