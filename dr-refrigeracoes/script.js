@@ -519,25 +519,16 @@ const NOMES_SERVICO = {
 
 function initOutroProblema() {
   const form = document.getElementById('form-problema');
-  const secao = document.getElementById('outro-problema');
-  if (!form || !secao) return;
+  if (!form) return;
   const tipo = form.querySelector('#f-tipo');
   const problema = form.querySelector('#f-problema');
   const local = form.querySelector('#f-local');
   const bairro = form.querySelector('#f-bairro');
   const erro = form.querySelector('#f-problema-erro');
-  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Links "Outro problema?" de cada serviço: já chegam com o tipo escolhido
-  document.querySelectorAll('.service-alt[data-assunto]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (tipo && NOMES_SERVICO[link.dataset.assunto]) tipo.value = link.dataset.assunto;
-      secao.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
-      history.replaceState(null, '', '#outro-problema');
-      setTimeout(() => problema.focus({ preventScroll: true }), reduz ? 0 : 450);
-    });
-  });
+  // Vindo de um serviço (outro-problema.html?servico=conserto), o tipo já chega escolhido.
+  // Sem foco automático: o teclado do celular só abre quando a pessoa toca no campo.
+  const servico = new URLSearchParams(window.location.search).get('servico');
+  if (tipo && servico && NOMES_SERVICO[servico]) tipo.value = servico;
 
   const mostrarErro = (sim) => {
     erro.hidden = !sim;
