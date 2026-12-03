@@ -16,7 +16,7 @@ const CONFIG = {
   // Telefone exibido no "ou ligue" (o link tel: usa o whatsappNumber)
   telefone: '(94) 99117-5685',
 
-  horarioAtendimento: 'Segunda a Sábado — 08h às 18h',
+  horarioAtendimento: 'Segunda a sábado, das 8h às 18h',
   garantiaServicos: 'Garantia de 7 dias em todos os serviços',
   tempoResposta: 'Resposta em 2 a 10 minutos',
   tecnico: 'Daylon Ribeiro',
