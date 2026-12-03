@@ -43,6 +43,7 @@ const CONFIG = {
     preventiva: 'Olá, DR Refrigerações! Vim pelo site e quero orçamento de manutenção preventiva de ar-condicionado em Marabá.',
     avaliacao: 'Olá, DR Refrigerações! Vim pelo site e gostaria de agendar uma avaliação técnica no local em Marabá.',
     urgente: 'Olá, DR Refrigerações! Vim pelo site. URGENTE: meu ar-condicionado parou e preciso de atendimento hoje em Marabá.',
+    outro: 'Olá, DR Refrigerações! Vim pelo site e quero um orçamento para um problema específico no meu ar-condicionado.',
   },
 };
 
@@ -507,6 +508,83 @@ function initTracking() {
   });
 }
 
+/* ---------- "Outro problema?": formulário livre que monta a mensagem do WhatsApp ---------- */
+const NOMES_SERVICO = {
+  outro: 'Não sei / outro',
+  conserto: 'Conserto',
+  higienizacao: 'Higienização',
+  preventiva: 'Manutenção preventiva',
+  avaliacao: 'Avaliação técnica',
+};
+
+function initOutroProblema() {
+  const form = document.getElementById('form-problema');
+  const secao = document.getElementById('outro-problema');
+  if (!form || !secao) return;
+  const tipo = form.querySelector('#f-tipo');
+  const problema = form.querySelector('#f-problema');
+  const local = form.querySelector('#f-local');
+  const bairro = form.querySelector('#f-bairro');
+  const erro = form.querySelector('#f-problema-erro');
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Links "Outro problema?" de cada serviço: já chegam com o tipo escolhido
+  document.querySelectorAll('.service-alt[data-assunto]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (tipo && NOMES_SERVICO[link.dataset.assunto]) tipo.value = link.dataset.assunto;
+      secao.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', '#outro-problema');
+      setTimeout(() => problema.focus({ preventScroll: true }), reduz ? 0 : 450);
+    });
+  });
+
+  const mostrarErro = (sim) => {
+    erro.hidden = !sim;
+    problema.setAttribute('aria-invalid', sim ? 'true' : 'false');
+    problema.setAttribute('aria-describedby', sim ? 'f-problema-erro f-problema-dica' : 'f-problema-dica');
+  };
+  problema.addEventListener('input', () => {
+    if (!erro.hidden && problema.value.trim().length >= 10) mostrarErro(false);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texto = problema.value.trim();
+    if (texto.length < 10) {
+      mostrarErro(true);
+      problema.focus();
+      return;
+    }
+    mostrarErro(false);
+
+    const linhas = [CONFIG.mensagens.outro, ''];
+    linhas.push(`Serviço: ${NOMES_SERVICO[tipo.value] || NOMES_SERVICO.outro}`);
+    linhas.push(`Problema: ${texto}`);
+    if (local.value.trim()) linhas.push(`Onde fica o aparelho: ${local.value.trim()}`);
+    linhas.push(`Meu bairro: ${bairro.value.trim()}`);
+    linhas.push('', '(Vou mandar uma foto do aparelho e da etiqueta.)');
+    const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(linhas.join('\n'))}`;
+
+    registrarClique('whatsapp_click', { intencao: `outro-${tipo.value}`, local: 'outro-problema' });
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  // No celular, a barra fixa some enquanto a pessoa preenche
+  form.addEventListener('focusin', () => document.body.classList.add('form-on'));
+  form.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!form.contains(document.activeElement)) document.body.classList.remove('form-on');
+    }, 0);
+  });
+}
+
 function init() {
   initImageFallbacks();
   initWhatsAppLinks();
@@ -514,6 +592,7 @@ function init() {
   initConfigText();
   initHorario();
   initTracking();
+  initOutroProblema();
   initBrandSheet();
   document.querySelectorAll('[data-compare]').forEach(initCompare);
   initMobileBar();

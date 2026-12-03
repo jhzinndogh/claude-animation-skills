@@ -604,14 +604,19 @@ h1, h2, h3 {
   line-height: 1.3;
   color: var(--primary);
 }
-.service-link {
+.service-actions {
   grid-column: 2;
-  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  margin-top: 0.5rem;
+}
+.service-link {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
-  margin-top: 0.5rem;
   font-weight: 600;
   color: var(--cta);
   text-decoration: underline;
@@ -622,9 +627,22 @@ h1, h2, h3 {
 .service-link .icon { width: 18px; height: 18px; transition: transform var(--dur) var(--ease); }
 .service-link:hover { color: var(--cta-hover); }
 .service-link:hover .icon { transform: translateX(4px); }
+.service-alt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+.service-alt:hover { color: var(--primary); }
 @media (min-width: 768px) {
   .service-row { grid-template-columns: 3.5rem 1fr auto; align-items: start; gap: 0 1.5rem; }
-  .service-link { grid-column: 3; margin-top: 0; }
+  .service-actions { grid-column: 3; flex-direction: column; align-items: flex-end; margin-top: 0; }
 }
 
 /* ---------- 03 · Processo ---------- */
@@ -940,3 +958,48 @@ body:not(.bar-on) .header-inner .btn-cta:hover { background: var(--bg-soft); col
 .sheet-facts .tech-dd { gap: 0.6rem; }
 @media (min-width: 960px) { .tech-photo:not(.tech-photo--sm):not(.tech-photo--xs) { width: 72px; height: 72px; } }
 .tech > picture, .tech-dd > picture { display: block; flex: none; line-height: 0; }
+
+/* ---------- Outro problema (formulário livre → WhatsApp) ---------- */
+.issue-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 960px) {
+  .issue-grid { grid-template-columns: 4fr 8fr; gap: clamp(48px, 6vw, 96px); }
+}
+.issue-form { display: grid; gap: 1.25rem; max-width: 40rem; }
+.field { display: grid; gap: 0.45rem; min-width: 0; }
+.field label { font: 600 0.9375rem/1.3 var(--font-body); color: var(--text); }
+.field .opt { font-weight: 400; color: var(--muted); }
+.field input, .field textarea, .field select {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  font: 400 1rem/1.5 var(--font-body);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field textarea { min-height: 8.5rem; resize: vertical; }
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4F8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.85rem center / 18px;
+}
+.field ::placeholder { color: var(--muted); opacity: 1; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.field [aria-invalid="true"] { border-color: var(--cta); box-shadow: 0 0 0 1px var(--cta); }
+.field-hint { font-size: 0.875rem; color: var(--muted); }
+.field-error { font: 500 0.875rem/1.4 var(--font-body); color: var(--cta-hover); }
+.field-row { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .field-row { grid-template-columns: 1fr 1fr; } }
+.issue-form .btn { justify-self: start; margin-top: 0.25rem; }
+@media (max-width: 519px) { .issue-form .btn { justify-self: stretch; } }
+.form-note { font-size: 0.875rem; color: var(--muted); }
+/* Com o formulário em uso no celular, a barra fixa sai para não cobrir o botão */
+.form-on .mobile-bar { transform: translateY(110%); visibility: hidden; }
