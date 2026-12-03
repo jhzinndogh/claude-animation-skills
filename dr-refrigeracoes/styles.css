@@ -566,18 +566,6 @@ h1, h2, h3 {
 .step h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
 .step p { margin-top: 0.35rem; color: var(--muted); max-width: 52ch; }
 
-.pay {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  margin-top: 1.75rem;
-  padding: 1.1rem 1.25rem;
-  background: var(--bg-soft);
-  border: 1px solid rgba(11, 79, 138, 0.18);
-  border-radius: var(--radius);
-}
-.pay .icon { width: 24px; height: 24px; color: var(--primary); }
-.pay p { color: var(--text); }
 
 /* ---------- 04 · Atendimento + FAQ ---------- */
 .info-grid {
@@ -607,6 +595,11 @@ h1, h2, h3 {
 }
 .facts dt .icon { width: 18px; height: 18px; }
 .facts dd { margin: 0; font-weight: 500; }
+.contact-dd { display: flex; flex-direction: column; gap: 0.15rem; }
+.contact-dd a { width: fit-content; color: var(--text); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.contact-dd a[data-tel] { font: 600 1.125rem/1.4 var(--font-body); }
+.contact-dd span { font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.contact-dd a:hover { color: var(--primary); }
 
 .faq-title { font-size: 1.5rem; line-height: 1.2; }
 .faq { margin-top: 1.1rem; border-top: var(--rule); }
@@ -674,6 +667,10 @@ h1, h2, h3 {
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.78);
 }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: #fff; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.footer-links .icon { width: 18px; height: 18px; color: var(--ice); }
 .footer-brand { display: flex; align-items: center; gap: 0.6rem; }
 .footer-brand img { width: 32px; height: 32px; border-radius: 50%; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }

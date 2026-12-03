@@ -51,7 +51,8 @@ function initWhatsAppLinks() {
 function initPhoneLinks() {
   document.querySelectorAll('[data-tel]').forEach((link) => {
     link.href = `tel:+${CONFIG.whatsappNumber}`;
-    link.textContent = CONFIG.telefone;
+    // Só troca o texto quando o link não tem ícone dentro
+    if (!link.children.length) link.textContent = CONFIG.telefone;
   });
 }
 
