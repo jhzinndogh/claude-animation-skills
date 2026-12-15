@@ -38,7 +38,8 @@
 
 @layer components {
   .btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-heading text-base font-semibold transition-colors duration-200 bg-brand text-white hover:bg-brand-hover; }
-  .btn-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-heading text-base font-semibold transition-colors duration-200 border border-ink/20 bg-card text-ink hover:border-ink; }
+  .btn-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-heading text-base font-semibold transition-colors duration-200 border border-ink/40 bg-card text-ink hover:border-ink; }
+  .btn-light { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-heading text-base font-semibold transition-colors duration-200 bg-white text-ink hover:bg-brand-soft; }
   .btn-on-dark { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-heading text-base font-semibold transition-colors duration-200 border border-white/25 text-white hover:border-white; }
 }
 
