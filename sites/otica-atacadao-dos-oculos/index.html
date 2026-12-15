@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- [PREENCHER] troque [Bairro] e [Cidade] pelos dados reais: ajuda no Google local. -->
   <title>Ótica Atacadão dos Óculos | Óculos de grau, sol e clip-on em [Bairro], [Cidade]</title>
+  <meta name="claude:search" content="Landing page de uma ótica de bairro, com armações de grau, de sol e clip-on a preço de atacado. O visitante vê preços, categorias, endereço e horário, e abre a rota até a loja ou o WhatsApp. Visual claro em off-white, com grafite e botões vermelho carmesim, e tipografia Rubik e Inter. Site institucional de varejo local.">
   <meta name="description" content="Mais de 500 armações para provar na loja, a partir de R$ 79,90. Óculos de grau, multifocais, solares e clip-on 2 em 1, com garantia. Venha escolher pessoalmente em [Bairro], [Cidade].">
   <meta name="theme-color" content="#F7F7F5">
   <link rel="canonical" href="https://www.seudominio.com.br/">
@@ -219,7 +220,7 @@
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos de grau." data-event="whatsapp_click" data-origin="cat_grau" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-4 md:row-span-2">
           <!-- [SUBSTITUIR] foto real: armações de grau da loja -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1200&q=70" alt="" width="1200" height="800"
+          <img loading="lazy" src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1200&q=70" alt="" data-ph="Foto das armações de grau" width="1200" height="800"
                class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Óculos de grau</span><span class="text-sm text-muted">Visão simples e multifocal</span></span>
@@ -230,7 +231,7 @@
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos clip-on." data-event="whatsapp_click" data-origin="cat_clipon" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-2 md:row-span-2">
           <!-- [SUBSTITUIR] foto real: óculos clip-on com a lente solar encaixada -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&q=70" alt="" width="700" height="900"
+          <img loading="lazy" src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&q=70" alt="" data-ph="Foto de um clip-on" width="700" height="900"
                class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Clip-on 2 em 1</span><span class="text-sm text-muted">Grau com lente de sol de encaixar</span></span>
@@ -241,7 +242,7 @@
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos de sol." data-event="whatsapp_click" data-origin="cat_sol" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-3">
           <!-- [SUBSTITUIR] foto real: óculos de sol da loja -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=70" alt="" width="900" height="600"
+          <img loading="lazy" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=70" alt="" data-ph="Foto dos óculos de sol" width="900" height="600"
                class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Óculos de sol</span><span class="text-sm text-muted">Com proteção UV</span></span>
@@ -547,6 +548,20 @@
         });
         document.querySelector("[data-reviews]").classList.remove("hidden");
       }
+
+
+      // Foto que não carregou: mostra um espaço reservado limpo no lugar do ícone quebrado.
+      const ph = (img) => {
+        const d = document.createElement("div");
+        d.className = img.className + " grid place-items-center bg-line p-6 text-center text-sm font-medium text-muted";
+        d.setAttribute("aria-hidden", "true");
+        d.textContent = img.dataset.ph || ("Foto: " + img.alt.toLowerCase());
+        img.replaceWith(d);
+      };
+      document.querySelectorAll("img").forEach((img) => {
+        if (img.complete && img.naturalWidth === 0) ph(img);
+        else img.addEventListener("error", () => ph(img), { once: true });
+      });
 
       document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = now.getFullYear(); });
 
