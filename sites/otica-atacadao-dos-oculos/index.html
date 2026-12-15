@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- [PREENCHER] troque [Bairro] e [Cidade] pelos dados reais: ajuda no Google local. -->
-  <title>Ótica Atacadão dos Óculos | Óculos de grau, sol e clip-on em [Bairro], [Cidade]</title>
+  <!-- [PREENCHER] troque [Bairro] pelo bairro real: ajuda no Google local. -->
+  <title>Ótica Atacadão dos Óculos | Óculos de grau, sol e clip-on em Marabá – PA</title>
   <meta name="claude:search" content="Landing page de uma ótica de bairro, com armações de grau, de sol e clip-on a preço de atacado. O visitante vê preços, categorias, endereço e horário, e abre a rota até a loja ou o WhatsApp. Visual claro em off-white, com grafite e botões vermelho carmesim, e tipografia Rubik e Inter. Site institucional de varejo local.">
-  <meta name="description" content="Mais de 500 armações para provar na loja, a partir de R$ 79,90. Óculos de grau, multifocais, solares e clip-on 2 em 1, com garantia. Venha escolher pessoalmente em [Bairro], [Cidade].">
+  <meta name="description" content="Mais de 500 armações para provar na loja, a partir de R$ 79,90. Óculos de grau, multifocais, solares e clip-on 2 em 1, com garantia. Venha escolher pessoalmente em Marabá – PA.">
   <meta name="theme-color" content="#F7F7F5">
   <link rel="canonical" href="https://www.seudominio.com.br/">
   <meta property="og:type" content="website">
@@ -33,9 +33,9 @@
     "priceRange": "R$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Rua Exemplo, 123",
-      "addressLocality": "[Cidade]",
-      "addressRegion": "[UF]",
+      "streetAddress": "[Rua e número]",
+      "addressLocality": "Marabá",
+      "addressRegion": "PA",
       "postalCode": "00000-000",
       "addressCountry": "BR"
     },
@@ -178,6 +178,13 @@
                alt="Parede da loja com dezenas de armações de grau expostas em fileiras"
                width="720" height="540"
                class="mt-8 aspect-[16/10] w-full rounded-2xl bg-line object-cover">
+
+          <!-- Tour 360° da loja (Google Maps). Aparece quando SITE_CONFIG.mapsEmbed estiver preenchido. -->
+          <div class="mt-4 hidden" data-embed>
+            <p class="mb-3 font-heading text-lg font-semibold">Dê uma volta pela loja antes de vir</p>
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-line" data-embed-frame></div>
+            <p class="mt-2 text-sm text-muted">Arraste a imagem para olhar em volta.</p>
+          </div>
         </div>
 
         <!-- Bloco prático -->
@@ -189,7 +196,7 @@
           <dl class="space-y-6">
             <div>
               <dt class="text-sm font-medium text-muted">Endereço</dt>
-              <dd class="mt-1 font-heading text-lg font-semibold leading-snug" data-config="address">Rua Exemplo, 123, Centro, [Cidade] – [UF]</dd>
+              <dd class="mt-1 font-heading text-lg font-semibold leading-snug" data-config="address">[Rua e número], [Bairro], Marabá – PA</dd>
               <dd class="mt-1 text-[15px] text-muted" data-config="reference">[Ponto de referência, ex: ao lado da farmácia X]</dd>
             </div>
             <div>
@@ -401,7 +408,7 @@
       <div class="grid gap-8 rounded-3xl bg-brand-soft p-8 md:grid-cols-12 md:items-center md:p-12">
         <div class="md:col-span-7">
           <h2 class="text-3xl leading-tight font-bold sm:text-[2.5rem]">Passa aqui e prova sem compromisso.</h2>
-          <p class="mt-3 text-lg text-muted"><span data-config="address">Rua Exemplo, 123, Centro, [Cidade] – [UF]</span>. <span data-open-text>Confira o horário</span>.</p>
+          <p class="mt-3 text-lg text-muted"><span data-config="address">[Rua e número], [Bairro], Marabá – PA</span>. <span data-open-text>Confira o horário</span>.</p>
           <p class="mt-5 hidden bg-card items-center gap-2.5 rounded-xl border border-brand/25 bg-brand-soft px-4 py-3 text-[15px] font-medium" data-offer>
           <svg class="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
           <span>Falou que viu no site? Ganha <span data-offer-text></span>.</span>
@@ -423,7 +430,7 @@
     <div class="mx-auto grid max-w-6xl gap-8 px-5 pt-12 text-[15px] md:grid-cols-4">
       <div class="md:col-span-2">
         <p class="font-heading text-lg font-bold">Ótica Atacadão dos Óculos</p>
-        <p class="mt-2 max-w-sm text-muted"><span data-config="address">Rua Exemplo, 123, Centro, [Cidade] – [UF]</span></p>
+        <p class="mt-2 max-w-sm text-muted"><span data-config="address">[Rua e número], [Bairro], Marabá – PA</span></p>
         <p class="mt-1 text-muted" data-config="cnpj">CNPJ 00.000.000/0001-00</p>
       </div>
       <nav aria-label="Rodapé">
@@ -472,9 +479,12 @@
       whatsappDisplay: "(94) 9181-4472",
       phone: "+550000000000",               // [PREENCHER] para o link tel:
       phoneDisplay: "(00) 0000-0000",       // [PREENCHER]
-      address: "Rua Exemplo, 123, Centro, [Cidade] – [UF]", // [PREENCHER]
+      address: "[Rua e número], [Bairro], Marabá – PA", // [PREENCHER]
       reference: "[Ponto de referência, ex: ao lado da farmácia X]", // [PREENCHER]
-      mapsUrl: "https://www.google.com/maps/dir/?api=1&destination=Otica+Atacadao+dos+Oculos", // [PREENCHER] link "Rotas" do Google Meu Negócio
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=%C3%93tica%20Atacad%C3%A3o%20dos%20%C3%93culos%2C%20Marab%C3%A1%20-%20PA", // [TROCAR] pelo link curto do perfil (Maps → Compartilhar → Copiar link: maps.app.goo.gl/...)
+      // Vista 360° da loja: no Maps, abra a foto 360°, toque em Compartilhar → "Incorporar um mapa" e cole aqui SÓ o endereço que está dentro de src="...".
+      // Vazio = o bloco não aparece.
+      mapsEmbed: "",
       instagram: "https://instagram.com/seuperfil", // [PREENCHER]
       instagramHandle: "@seuperfil",        // [PREENCHER]
       cnpj: "CNPJ 00.000.000/0001-00",      // [PREENCHER]
@@ -573,6 +583,20 @@
         document.querySelector("[data-reviews]").classList.remove("hidden");
       }
 
+
+      // Tour 360° / mapa do Google (carrega só quando chega perto da tela)
+      if (C.mapsEmbed) {
+        const box = document.querySelector("[data-embed]");
+        box.classList.remove("hidden");
+        const f = document.createElement("iframe");
+        f.src = C.mapsEmbed;
+        f.title = "Vista 360° da Ótica Atacadão dos Óculos no Google Maps";
+        f.loading = "lazy";
+        f.allowFullscreen = true;
+        f.referrerPolicy = "no-referrer-when-downgrade";
+        f.className = "size-full border-0";
+        box.querySelector("[data-embed-frame]").appendChild(f);
+      }
 
       // Oferta exclusiva do site (só aparece se SITE_CONFIG.siteOffer estiver preenchido)
       if (C.siteOffer) {
