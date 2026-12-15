@@ -117,12 +117,11 @@
 
       <div class="relative md:col-span-5">
         <figure class="reveal-photo relative aspect-[4/3] md:aspect-[4/5] overflow-hidden rounded-3xl bg-line md:ml-auto md:max-w-[30rem]">
-          <!-- [SUBSTITUIR] por foto real: óculos clip-on ou armação na mão, fundo limpo, SEM texto na imagem.
-               Recomendado: 1200×1500 px, WebP. -->
+          <!-- Foto da loja. Para trocar por uma versão maior: img/clip-on-na-mao.webp (ideal 1200×1500 px). -->
           <img
-            src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&q=75"
-            alt="Cliente segurando uma armação de óculos na loja"
-            width="1000" height="1250" fetchpriority="high"
+            src="img/clip-on-na-mao.webp"
+            alt="Mão segurando um óculos clip-on de armação tartaruga, com a lente escura de encaixar, em frente à parede de armações da loja"
+            width="720" height="572" fetchpriority="high"
             class="size-full object-cover">
         </figure>
         <!-- Card flutuante discreto com o preço de entrada -->
@@ -164,16 +163,11 @@
             Aqui você pode provar à vontade. Se bater a dúvida entre dois modelos, a equipe ajuda a decidir. E o ajuste da armação a gente faz na hora, de graça.
           </p>
 
-          <div class="mt-8 grid grid-cols-5 gap-3">
-            <!-- [SUBSTITUIR] por foto real da parede de armações (a prova mais forte da página). -->
-            <img loading="lazy" src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=900&q=70"
-                 alt="Parede com armações expostas na loja" width="900" height="700"
-                 class="col-span-3 aspect-[4/3] size-full rounded-2xl bg-line object-cover">
-            <!-- [SUBSTITUIR] por foto real da equipe ou de um atendimento. -->
-            <img loading="lazy" src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=600&q=70"
-                 alt="Atendente ajustando os óculos de uma cliente" width="600" height="700"
-                 class="col-span-2 aspect-[3/4] size-full rounded-2xl bg-line object-cover md:aspect-auto">
-          </div>
+          <!-- Foto real da parede de armações. Para trocar: img/parede-armacoes.webp -->
+          <img loading="lazy" src="img/parede-armacoes.webp"
+               alt="Parede da loja com dezenas de armações de grau expostas em fileiras"
+               width="720" height="540"
+               class="mt-8 aspect-[16/10] w-full rounded-2xl bg-line object-cover">
         </div>
 
         <!-- Bloco prático -->
@@ -219,8 +213,8 @@
         <!-- Cada card abre o WhatsApp com uma mensagem própria (data-whats). -->
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos de grau." data-event="whatsapp_click" data-origin="cat_grau" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-4 md:row-span-2">
-          <!-- [SUBSTITUIR] foto real: armações de grau da loja -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1200&q=70" alt="" data-ph="Foto das armações de grau" width="1200" height="800"
+          <!-- Foto: img/armacoes-grau.webp (de um post da loja; troque por uma foto maior quando tiver) -->
+          <img loading="lazy" src="img/armacoes-grau.webp" alt="" data-ph="Foto das armações de grau" width="520" height="455"
                class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Óculos de grau</span><span class="text-sm text-muted">Visão simples e multifocal</span></span>
@@ -230,8 +224,8 @@
 
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos clip-on." data-event="whatsapp_click" data-origin="cat_clipon" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-2 md:row-span-2">
-          <!-- [SUBSTITUIR] foto real: óculos clip-on com a lente solar encaixada -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=700&q=70" alt="" data-ph="Foto de um clip-on" width="700" height="900"
+          <!-- Foto: img/clip-on-detalhe.webp -->
+          <img loading="lazy" src="img/clip-on-detalhe.webp" alt="" data-ph="Foto de um clip-on" width="560" height="560"
                class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Clip-on 2 em 1</span><span class="text-sm text-muted">Grau com lente de sol de encaixar</span></span>
@@ -241,9 +235,9 @@
 
         <a data-whats="Olá! Vim pelo site e quero ver modelos de óculos de sol." data-event="whatsapp_click" data-origin="cat_sol" href="#" target="_blank" rel="noopener"
            class="group relative overflow-hidden rounded-2xl bg-line md:col-span-3">
-          <!-- [SUBSTITUIR] foto real: óculos de sol da loja -->
-          <img loading="lazy" src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=70" alt="" data-ph="Foto dos óculos de sol" width="900" height="600"
-               class="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
+          <!-- Foto: img/oculos-sol.webp (baixa resolução; troque por uma foto maior quando tiver) -->
+          <img loading="lazy" src="img/oculos-sol.webp" alt="" data-ph="Foto dos óculos de sol" width="340" height="345"
+               class="size-full object-cover object-[center_35%] transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]">
           <div class="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl bg-card px-4 py-3">
             <span><span class="block font-heading text-lg font-semibold">Óculos de sol</span><span class="text-sm text-muted">Com proteção UV</span></span>
             <svg class="size-5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
