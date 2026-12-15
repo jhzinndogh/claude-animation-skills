@@ -41,8 +41,7 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 0, "longitude": 0 },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "18:00" }
     ],
     "sameAs": ["https://instagram.com/seuperfil"]
   }
@@ -499,11 +498,11 @@
       warrantyText: "de [X] meses",         // [PREENCHER] prazo da garantia
       deliveryText: "Visão simples fica pronto em [X] dias úteis. Multifocal e lente especial demoram um pouco mais. Quando ficar pronto, a gente te avisa pelo WhatsApp.",
 
-      // Horário: 0 = domingo ... 6 = sábado. null = fechado. [CONFIRMAR]
+      // Horário: 0 = domingo ... 6 = sábado. null = fechado.
       hours: {
         0: null,
-        1: ["09:00", "18:00"], 2: ["09:00", "18:00"], 3: ["09:00", "18:00"],
-        4: ["09:00", "18:00"], 5: ["09:00", "18:00"], 6: ["09:00", "13:00"]
+        1: ["08:00", "18:00"], 2: ["08:00", "18:00"], 3: ["08:00", "18:00"],
+        4: ["08:00", "18:00"], 5: ["08:00", "18:00"], 6: ["08:00", "18:00"]
       },
 
       // Oferta para quem vem pelo site. Ex.: "uma limpeza e o ajuste da armação". Vazio = não aparece. [DEFINIR com o cliente]
