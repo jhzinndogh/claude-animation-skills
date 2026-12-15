@@ -528,9 +528,29 @@
       // Links
       const links = { maps: C.mapsUrl, tel: "tel:" + C.phone, instagram: C.instagram };
       $$("[data-link]").forEach((el) => { el.href = links[el.dataset.link]; });
+
+      // WhatsApp e Maps abrindo direto no app.
+      // - Celular: abre o app do WhatsApp na conversa (whatsapp://). Se o app não abrir, cai no wa.me.
+      // - Computador: abre o WhatsApp Web direto na conversa.
+      // - Prévia dentro do Claude (página em iframe): mantém o wa.me, porque o visualizador bloqueia links de app.
+      const embedded = window.top !== window.self;
+      const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       $$("[data-whats]").forEach((el) => {
-        el.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(el.dataset.whats);
+        const q = "phone=" + C.whatsapp + "&text=" + encodeURIComponent(el.dataset.whats);
+        const fallback = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(el.dataset.whats);
+        if (embedded) { el.href = fallback; return; }
+        if (mobile) {
+          el.href = "whatsapp://send?" + q;
+          el.removeAttribute("target");
+          el.addEventListener("click", () => {
+            setTimeout(() => { if (!document.hidden) location.href = fallback; }, 1500);
+          });
+        } else {
+          el.href = "https://web.whatsapp.com/send?" + q;
+        }
       });
+      // No celular, o link do Maps na mesma aba abre o app do Google Maps direto.
+      if (mobile && !embedded) $$('[data-link="maps"]').forEach((el) => el.removeAttribute("target"));
 
       // Horário e selo "Aberto agora"
       const days = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
